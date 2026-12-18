@@ -1,0 +1,5 @@
+{
+  "entry": "end-cap",
+  "params": { "profile": "2020", "slot_type": "t-slot", "variant": "mount-tab" },
+  "expect": { "model": { "body_count": 1 } }
+}

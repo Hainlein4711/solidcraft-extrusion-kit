@@ -1,0 +1,5 @@
+{
+  "entry": "corner-bracket",
+  "params": { "series": "2020", "gussets": true, "slot_tabs": true },
+  "expect": { "model": { "body_count": 1 } }
+}

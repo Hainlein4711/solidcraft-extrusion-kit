@@ -1,0 +1,5 @@
+{
+  "entry": "end-cap",
+  "params": { "profile": "3030", "slot_type": "t-slot", "variant": "cable" },
+  "expect": { "model": { "body_count": 1 } }
+}

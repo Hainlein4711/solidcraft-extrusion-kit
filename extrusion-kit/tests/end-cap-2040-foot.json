@@ -1,0 +1,5 @@
+{
+  "entry": "end-cap",
+  "params": { "profile": "2040", "slot_type": "v-slot", "variant": "foot" },
+  "expect": { "model": { "body_count": 1 } }
+}

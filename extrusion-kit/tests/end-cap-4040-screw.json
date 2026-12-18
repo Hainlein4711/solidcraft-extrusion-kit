@@ -1,0 +1,5 @@
+{
+  "entry": "end-cap",
+  "params": { "profile": "4040", "slot_type": "t-slot", "variant": "screw" },
+  "expect": { "model": { "body_count": 1 } }
+}

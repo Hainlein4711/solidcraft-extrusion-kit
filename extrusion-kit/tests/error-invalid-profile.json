@@ -1,0 +1,5 @@
+{
+  "entry": "end-cap",
+  "params": { "profile": "5050" },
+  "expect": { "error": "invalid_input" }
+}

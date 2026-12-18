@@ -1,0 +1,5 @@
+{
+  "entry": "t-nut",
+  "params": { "series": "20", "thread": "M4", "style": "hex-nut" },
+  "expect": { "model": { "body_count": 1 } }
+}
