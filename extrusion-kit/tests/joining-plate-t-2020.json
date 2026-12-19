@@ -1,0 +1,5 @@
+{
+  "entry": "joining-plate",
+  "params": { "series": "20", "shape": "t-plate", "slot_tabs": true },
+  "expect": { "model": { "body_count": 1 } }
+}

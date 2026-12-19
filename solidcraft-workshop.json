@@ -3,10 +3,10 @@
   "id": "extrusion-kit",
   "name": "Extrusion Kit",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "licence": "Apache-2.0",
   "min_app_version": "0.57.0",
-  "summary": "Parametric 2020/2040/3030/4040 aluminum extrusion kit: T-slot & V-slot end caps, 90-degree corner brackets, printable T-nuts, and twist-in cable clips.",
+  "summary": "Parametric 2020–4040 aluminum extrusion kit: end caps, corner & joining plates, T-nuts, slot covers, cable & enclosure panel clips.",
   "description": "README.md",
   "category": "parts",
   "tags": [
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "extrusion-kit-0.1.0.zip",
+      "asset": "extrusion-kit-0.2.0.zip",
       "role": "package"
     },
     {

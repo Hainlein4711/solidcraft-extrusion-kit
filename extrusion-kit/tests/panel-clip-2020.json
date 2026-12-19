@@ -1,0 +1,5 @@
+{
+  "entry": "panel-clip",
+  "params": { "series": "20", "panel_thickness": 3.0, "screw_hole": true },
+  "expect": { "model": { "body_count": 1 } }
+}

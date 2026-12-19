@@ -1,9 +1,9 @@
 {
   "id": "extrusion-kit",
   "name": "Extrusion Kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "min_host_version": "0.57.0",
-  "description": "Parametric 2020/2040/2060/3030/3060/4040 aluminum extrusion parts: end caps, 90° corner brackets, T-nuts, and twist-in cable clips.",
+  "description": "Parametric 2020/2040/2060/3030/3060/4040 aluminum extrusion parts: end caps, 90° corner brackets, T-nuts, cable clips, slot covers, joining plates, and panel retainer clips.",
   "capabilities": ["commands@0.2"],
   "runtime": {
     "module": "extrusion-kit.wasm",
@@ -11,6 +11,7 @@
       "inspect.measure",
       "solid.box",
       "solid.cylinder",
+      "solid.cone",
       "solid.chamfer",
       "sketch.create",
       "sketch.line",
@@ -21,7 +22,7 @@
     "ribbon_groups": [
       {
         "label": "Extrusion Kit",
-        "entries": ["end-cap", "corner-bracket", "t-nut", "cable-clip"]
+        "entries": ["end-cap", "corner-bracket", "joining-plate", "t-nut", "slot-cover", "cable-clip", "panel-clip"]
       }
     ],
     "entries": [
@@ -265,6 +266,99 @@
               "minimum": 1.2,
               "maximum": 5.0
             }
+          }
+        }
+      },
+      {
+        "name": "slot-cover",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Snap-In Extrusion Slot Cover",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "series": {
+              "type": "string",
+              "title": "Extrusion series",
+              "default": "20",
+              "oneOf": [
+                { "const": "20", "title": "20-series (6 mm slot)" },
+                { "const": "30", "title": "30-series (8 mm slot)" },
+                { "const": "40", "title": "40-series (8 mm slot)" }
+              ]
+            },
+            "length": { "type": "number", "title": "Strip length (mm)", "default": 100.0, "minimum": 20.0, "maximum": 250.0 },
+            "style": {
+              "type": "string",
+              "title": "Cover style",
+              "default": "flush",
+              "oneOf": [
+                { "const": "flush", "title": "Flush slot cover" },
+                { "const": "cable-arch", "title": "Cable channel arch" }
+              ]
+            },
+            "clearance": { "type": "number", "title": "Snap fit clearance (mm)", "default": 0.15, "minimum": 0.0, "maximum": 0.5 }
+          }
+        }
+      },
+      {
+        "name": "joining-plate",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Extrusion Joining Plate",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "series": {
+              "type": "string",
+              "title": "Extrusion series",
+              "default": "20",
+              "oneOf": [
+                { "const": "20", "title": "20-series (20 mm pitch)" },
+                { "const": "30", "title": "30-series (30 mm pitch)" },
+                { "const": "40", "title": "40-series (40 mm pitch)" }
+              ]
+            },
+            "shape": {
+              "type": "string",
+              "title": "Plate shape",
+              "default": "t-plate",
+              "oneOf": [
+                { "const": "t-plate", "title": "T-Plate" },
+                { "const": "l-plate", "title": "L-Plate" },
+                { "const": "straight", "title": "Straight 3-hole plate" }
+              ]
+            },
+            "thickness": { "type": "number", "title": "Thickness (mm)", "default": 5.0, "minimum": 3.0, "maximum": 10.0 },
+            "hole_diameter": { "type": "number", "title": "Hole diameter (mm, 0 = auto)", "default": 0.0, "minimum": 0.0, "maximum": 10.0 },
+            "slot_tabs": { "type": "boolean", "title": "Anti-rotation slot tab", "default": true },
+            "countersink": { "type": "boolean", "title": "Countersink holes", "default": false }
+          }
+        }
+      },
+      {
+        "name": "panel-clip",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Twist-In Enclosure Panel Clip",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "series": {
+              "type": "string",
+              "title": "Extrusion series",
+              "default": "20",
+              "oneOf": [
+                { "const": "20", "title": "20-series (6 mm slot)" },
+                { "const": "30", "title": "30-series (8 mm slot)" },
+                { "const": "40", "title": "40-series (8 mm slot)" }
+              ]
+            },
+            "panel_thickness": { "type": "number", "title": "Panel sheet thickness (mm)", "default": 3.0, "minimum": 2.0, "maximum": 10.0 },
+            "clip_width": { "type": "number", "title": "Clip width (mm)", "default": 16.0, "minimum": 10.0, "maximum": 30.0 },
+            "overhang": { "type": "number", "title": "Panel retention overhang (mm)", "default": 10.0, "minimum": 6.0, "maximum": 20.0 },
+            "clearance": { "type": "number", "title": "Panel fit clearance (mm)", "default": 0.2, "minimum": 0.0, "maximum": 0.6 },
+            "screw_hole": { "type": "boolean", "title": "Panel lock screw hole", "default": false }
           }
         }
       }

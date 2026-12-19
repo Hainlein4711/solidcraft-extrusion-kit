@@ -20,8 +20,15 @@ The plugin requests no folder access, no command groups, and no network permissi
 |---|---|
 | `extrusion-kit.end-cap` | End caps for `2020`, `2040`, `2060`, `4040`, `3030`, `3060` (T-Slot & V-Slot) in 5 variants: `standard`, `foot`, `cable`, `mount-tab`, `screw`. |
 | `extrusion-kit.corner-bracket` | 90° corner bracket with triangular side gussets, anti-rotation slot tabs, and bolt holes for `2020`, `3030`, `4040`. |
+| `extrusion-kit.joining-plate` | Flat `straight`, `l-plate`, or `t-plate` joining plate on 20/30/40 mm pitch with optional slot tab and countersinks. |
 | `extrusion-kit.t-nut` | Printable drop-in T-slot nut (`M3`–`M6`, captive hex nut pocket or heat-set insert bore) for 20/30/40 series. |
+| `extrusion-kit.slot-cover` | Snap-in T-slot/V-slot strip cover (`flush` or `cable-arch`) for 20/30/40 series. |
 | `extrusion-kit.cable-clip` | Twist-in slot cable clip (`open` C-clip or `closed` loop) for 20/30/40 series. |
+| `extrusion-kit.panel-clip` | Twist-in enclosure panel retainer clip for 2–10 mm acrylic/polycarbonate sheets. |
+
+## Feedback
+
+Found a bug or missing an extrusion profile? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/extrusion-kit) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-extrusion-kit/issues).
 
 ## Build & Test
 

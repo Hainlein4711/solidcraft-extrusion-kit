@@ -4,6 +4,9 @@ mod cable_clip;
 mod common;
 mod corner_bracket;
 mod end_cap;
+mod joining_plate;
+mod panel_clip;
+mod slot_cover;
 mod t_nut;
 
 #[cfg(target_arch = "wasm32")]
@@ -19,6 +22,9 @@ mod component {
     use crate::common::{self, PlanError, Step};
     use crate::corner_bracket;
     use crate::end_cap;
+    use crate::joining_plate;
+    use crate::panel_clip;
+    use crate::slot_cover;
     use crate::t_nut;
 
     struct Plugin;
@@ -32,6 +38,9 @@ mod component {
                 "corner-bracket" => run_corner_bracket(&params),
                 "t-nut" => run_t_nut(&params),
                 "cable-clip" => run_cable_clip(&params),
+                "slot-cover" => run_slot_cover(&params),
+                "joining-plate" => run_joining_plate(&params),
+                "panel-clip" => run_panel_clip(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             }
         }
@@ -94,6 +103,27 @@ mod component {
         let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
         let body = run_steps(&cable_clip::steps(&r, origin), cable_clip::BODY)?;
         Ok(cable_clip::reply(&r, &body).to_string())
+    }
+
+    fn run_slot_cover(params: &Value) -> Result<String, PluginError> {
+        let r = slot_cover::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let body = run_steps(&slot_cover::steps(&r, origin), slot_cover::BODY)?;
+        Ok(slot_cover::reply(&r, &body).to_string())
+    }
+
+    fn run_joining_plate(params: &Value) -> Result<String, PluginError> {
+        let r = joining_plate::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let body = run_steps(&joining_plate::steps(&r, origin), joining_plate::BODY)?;
+        Ok(joining_plate::reply(&r, &body).to_string())
+    }
+
+    fn run_panel_clip(params: &Value) -> Result<String, PluginError> {
+        let r = panel_clip::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let body = run_steps(&panel_clip::steps(&r, origin), panel_clip::BODY)?;
+        Ok(panel_clip::reply(&r, &body).to_string())
     }
 
     fn created(reply: &str, fallback: &str) -> String {

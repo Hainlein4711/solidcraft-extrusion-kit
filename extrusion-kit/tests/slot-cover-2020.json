@@ -1,0 +1,5 @@
+{
+  "entry": "slot-cover",
+  "params": { "series": "20", "length": 80.0, "style": "flush" },
+  "expect": { "model": { "body_count": 1 } }
+}
