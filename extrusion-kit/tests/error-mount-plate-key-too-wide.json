@@ -1,0 +1,5 @@
+{
+  "entry": "mount-plate",
+  "params": { "series": "20", "slot_tabs": true, "tab_width": 6.5 },
+  "expect": { "error": "invalid_input", "message": "6 mm slot opening" }
+}

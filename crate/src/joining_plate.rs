@@ -1,6 +1,9 @@
 use serde_json::{Value, json};
 
-use crate::common::{PlanError, Step, boolean, box_step, choice, cylinder_step, field, number, round};
+use crate::common::{
+    PlanError, Step, boolean, box_step, choice, countersink_step, cylinder_step, field, number,
+    round, series as read_series, series_hole, series_tab_length, series_tab_width, slot_tab_step,
+};
 
 const OVERRUN: f64 = 1.0;
 
@@ -16,35 +19,16 @@ pub struct Request {
     pub countersink: bool,
 }
 
-fn default_hole(series: u32) -> f64 {
-    match series {
-        40 => 6.4,
-        _ => 5.3,
-    }
-}
-
-fn slot_tab_width(series: u32) -> f64 {
-    match series {
-        30 | 40 => 7.6,
-        _ => 5.6,
-    }
-}
-
 pub fn request(params: &Value) -> Result<Request, PlanError> {
     if !params.is_object() {
         return Err(field("params", "must be an object"));
     }
-    let series_str = choice(params, "series", "20", &["20", "30", "40"])?;
-    let series: u32 = match series_str.as_str() {
-        "30" => 30,
-        "40" => 40,
-        _ => 20,
-    };
+    let series = read_series(params)?;
     let shape = choice(params, "shape", "t-plate", &["straight", "l-plate", "t-plate"])?;
     let thickness = number(params, "thickness", 5.0, (3.0, 10.0))?;
     let hd_in = number(params, "hole_diameter", 0.0, (0.0, 10.0))?;
     let hole_diameter = if hd_in <= 0.0 {
-        default_hole(series)
+        series_hole(series)
     } else {
         hd_in
     };
@@ -114,16 +98,10 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
 
     // Optional anti-rotation slot tabs on top face (+Z)
     if r.slot_tabs {
-        let tw = slot_tab_width(r.series);
-        let tab_len = (p * 0.45).min(10.0);
-        if let Some(&[hx, hy]) = holes.first() {
-            out.push(box_step(
-                false,
-                None,
-                [round(hx - tab_len / 2.0), round(hy - tw / 2.0), t],
-                [tab_len, tw, 1.8],
-                Some("join"),
-            ));
+        let tw = series_tab_width(r.series);
+        let tab_len = series_tab_length(r.series);
+        if let Some(&centre) = holes.first() {
+            out.push(slot_tab_step(centre, t, tab_len, tw));
         }
     }
 
@@ -136,18 +114,7 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
             "cut",
         ));
         if r.countersink {
-            out.push(Step {
-                command: "solid.cone",
-                params: json!({
-                    "base": [hx, hy, -0.1],
-                    "diameter": round(r.hole_diameter + 3.6),
-                    "top_diameter": round(r.hole_diameter),
-                    "height": round((t * 0.45).clamp(1.4, 3.0) + 0.1),
-                    "operation": "cut",
-                }),
-                creates: false,
-                uses_sketch: false,
-            });
+            out.push(countersink_step([hx, hy], r.hole_diameter, t));
         }
     }
 
@@ -175,5 +142,25 @@ mod tests {
             let r = request(&json!({"series": "20", "shape": sh})).unwrap();
             assert!(steps(&r, 0.0)[0].creates);
         }
+    }
+
+    #[test]
+    fn slot_tab_and_countersink_keep_their_shape() {
+        let r = request(&json!({"series": "30", "shape": "straight", "countersink": true})).unwrap();
+        assert_eq!(r.hole_diameter, 5.3);
+        let s = steps(&r, 0.0);
+        // box, tab, then hole + countersink for each of the 3 holes
+        assert_eq!(s.len(), 8);
+        assert_eq!(
+            s[1].params,
+            json!({"length": 10.0, "width": 7.6, "height": 1.8, "corner": [10.0, 11.2, 5.0], "operation": "join"})
+        );
+        assert_eq!(s[3].command, "solid.cone");
+        assert_eq!(
+            s[3].params,
+            json!({"base": [15.0, 15.0, -0.1], "diameter": 8.9, "top_diameter": 5.3, "height": 2.35, "operation": "cut"})
+        );
+        let r40 = request(&json!({"series": "40"})).unwrap();
+        assert_eq!(r40.hole_diameter, 6.4);
     }
 }

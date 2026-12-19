@@ -1,0 +1,5 @@
+{
+  "entry": "corner-bracket",
+  "params": { "series": "2040" },
+  "expect": { "error": "invalid_input", "message": "must be one of: 2020, 3030, 4040" }
+}

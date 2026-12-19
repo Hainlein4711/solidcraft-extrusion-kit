@@ -1,0 +1,8 @@
+{
+  "entry": "t-nut",
+  "params": { "series": "40", "thread": "M6", "style": "heat-set", "length": 40.0 },
+  "expect": {
+    "reply": { "result": { "series": "40", "thread": "M6", "style": "heat-set" } },
+    "model": { "body_count": 1 }
+  }
+}

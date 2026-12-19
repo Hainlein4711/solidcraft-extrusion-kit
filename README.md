@@ -2,7 +2,7 @@
 
 ![Extrusion Kit overview](images/workshop-card.png)
 
-Parametric aluminum extrusion hardware for [SolidCraft](https://solidcraft.io/): `2020`, `2040`, `2060`, `3030`, `3060`, and `4040` T-slot & V-slot end caps (standard, foot, cable pass-through, mounting tab, screw-mount), 90° gusseted corner brackets, printable T-nuts, and twist-in cable clips.
+Parametric aluminum extrusion hardware for [SolidCraft](https://solidcraft.io/): `2020`, `2040`, `2060`, `3030`, `3060`, and `4040` T-slot & V-slot end caps (standard, foot, cable pass-through, mounting tab, screw-mount), 90° gusseted corner brackets, joining plates, mount plates, printable T-nuts, snap-in slot covers, twist-in cable clips, and enclosure panel clips.
 
 ## Install
 
@@ -21,10 +21,31 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `extrusion-kit.end-cap` | End caps for `2020`, `2040`, `2060`, `4040`, `3030`, `3060` (T-Slot & V-Slot) in 5 variants: `standard`, `foot`, `cable`, `mount-tab`, `screw`. |
 | `extrusion-kit.corner-bracket` | 90° corner bracket with triangular side gussets, anti-rotation slot tabs, and bolt holes for `2020`, `3030`, `4040`. |
 | `extrusion-kit.joining-plate` | Flat `straight`, `l-plate`, or `t-plate` joining plate on 20/30/40 mm pitch with optional slot tab and countersinks. |
+| `extrusion-kit.mount-plate` | Rectangular adapter plate that screws onto 1–6 slot rows of a 20/30/40 series, with optional counterbores or countersinks, rounded corners, slot keys, and a centred device hole pattern. |
 | `extrusion-kit.t-nut` | Printable drop-in T-slot nut (`M3`–`M6`, captive hex nut pocket or heat-set insert bore) for 20/30/40 series. |
 | `extrusion-kit.slot-cover` | Snap-in T-slot/V-slot strip cover (`flush` or `cable-arch`) for 20/30/40 series. |
 | `extrusion-kit.cable-clip` | Twist-in slot cable clip (`open` C-clip or `closed` loop) for 20/30/40 series. |
 | `extrusion-kit.panel-clip` | Twist-in enclosure panel retainer clip for 2–10 mm acrylic/polycarbonate sheets. |
+
+### Mount plate parameters
+
+- **Series, rows:** the screw holes sit on the slot grid: one hole line per slot centre line, the lines one series pitch (20, 30 or 40 mm) apart and centred across the plate.
+- **Length × width × thickness:** the plate; length runs along the slots, width across the rows.
+- **Holes per row, hole pitch:** screw holes along each slot line, centred on the plate.
+- **Hole diameter:** `0` picks the series' clearance hole (5.3 mm for 20/30, 6.4 mm for 40); **screw head recess** adds a counterbore (needs at least 4 mm thickness) or a countersink.
+- **Corner radius:** `0` keeps sharp corners.
+- **Slot alignment keys:** keys on the extrusion face that register in the slot, between neighbouring holes (or one on each side of a single hole); **slot key width** `0` picks the series' tab width and must stay below the slot opening (6 mm for 20, 8 mm for 30/40).
+- **Device hole pattern:** four holes for the device, spacing X × Y and diameter, centred on the plate.
+
+Every hole and its head recess keeps at least 2 mm of material to the plate edge, the rounded corners, the other holes and the slot keys; a layout that does not fit is refused with the field to change.
+
+The plate prints flat on Z = 0 with the slot keys up: that face sits against the extrusion, and the screw heads go on the Z = 0 face.
+
+### Preview (`v0.3.0`)
+
+| Mount plate |
+|---|
+| ![Mount plate](images/mount-plate.png) |
 
 ### Preview (`v0.2.0`)
 

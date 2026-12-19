@@ -1,6 +1,9 @@
 use serde_json::{Value, json};
 
-use crate::common::{PlanError, Step, boolean, box_step, choice, cylinder_step, field, number, round};
+use crate::common::{
+    PlanError, Step, boolean, box_step, choice, counterbore_step, cylinder_step, field, number,
+    round,
+};
 
 pub const PROFILES: &[&str] = &["2020", "2040", "2060", "4040", "3030", "3060"];
 pub const SLOTS: &[&str] = &["t-slot", "v-slot"];
@@ -205,13 +208,7 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
                         "cut",
                     ));
                     // Counterbore on bottom (Z = 0)
-                    out.push(cylinder_step(
-                        [px, py, -OVERRUN],
-                        round(r.hole_diameter + 3.6),
-                        2.4 + OVERRUN,
-                        None,
-                        "cut",
-                    ));
+                    out.push(counterbore_step([px, py], r.hole_diameter));
                 }
             }
         }
@@ -245,5 +242,16 @@ mod tests {
         }
         assert!(request(&json!({"profile": "5050"})).is_err());
         assert!(request(&json!({"cap_thickness": 1.0})).is_err());
+    }
+
+    #[test]
+    fn screw_counterbore_keeps_its_shape() {
+        let r = request(&json!({"profile": "2020", "variant": "screw", "slot_nubs": false})).unwrap();
+        let s = steps(&r, 0.0);
+        let last = s.last().unwrap();
+        assert_eq!(
+            last.params,
+            json!({"base": [10.0, 10.0, -1.0], "diameter": 9.1, "height": 3.4, "operation": "cut"})
+        );
     }
 }

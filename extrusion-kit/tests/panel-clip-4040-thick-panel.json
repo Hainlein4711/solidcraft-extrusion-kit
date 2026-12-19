@@ -1,0 +1,8 @@
+{
+  "entry": "panel-clip",
+  "params": { "series": "40", "panel_thickness": 10.0, "clip_width": 30.0, "overhang": 20.0 },
+  "expect": {
+    "reply": { "result": { "series": 40, "panel_thickness": 10.0 } },
+    "model": { "body_count": 1 }
+  }
+}

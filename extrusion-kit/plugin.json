@@ -1,9 +1,9 @@
 {
   "id": "extrusion-kit",
   "name": "Extrusion Kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "min_host_version": "0.57.0",
-  "description": "Parametric 2020/2040/2060/3030/3060/4040 aluminum extrusion parts: end caps, 90° corner brackets, T-nuts, cable clips, slot covers, joining plates, and panel retainer clips.",
+  "description": "Parametric 2020/2040/2060/3030/3060/4040 aluminum extrusion parts: end caps, 90° corner brackets, T-nuts, cable clips, slot covers, joining plates, mount plates, and panel retainer clips.",
   "capabilities": ["commands@0.2"],
   "runtime": {
     "module": "extrusion-kit.wasm",
@@ -13,6 +13,7 @@
       "solid.cylinder",
       "solid.cone",
       "solid.chamfer",
+      "solid.fillet",
       "sketch.create",
       "sketch.line",
       "sketch.polygon.circumscribed",
@@ -22,7 +23,7 @@
     "ribbon_groups": [
       {
         "label": "Extrusion Kit",
-        "entries": ["end-cap", "corner-bracket", "joining-plate", "t-nut", "slot-cover", "cable-clip", "panel-clip"]
+        "entries": ["end-cap", "corner-bracket", "joining-plate", "mount-plate", "t-nut", "slot-cover", "cable-clip", "panel-clip"]
       }
     ],
     "entries": [
@@ -359,6 +360,51 @@
             "overhang": { "type": "number", "title": "Panel retention overhang (mm)", "default": 10.0, "minimum": 6.0, "maximum": 20.0 },
             "clearance": { "type": "number", "title": "Panel fit clearance (mm)", "default": 0.2, "minimum": 0.0, "maximum": 0.6 },
             "screw_hole": { "type": "boolean", "title": "Panel lock screw hole", "default": false }
+          }
+        }
+      },
+      {
+        "name": "mount-plate",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Extrusion Mount Plate",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "series": {
+              "type": "string",
+              "title": "Extrusion series",
+              "default": "20",
+              "oneOf": [
+                { "const": "20", "title": "20-series (20 mm pitch)" },
+                { "const": "30", "title": "30-series (30 mm pitch)" },
+                { "const": "40", "title": "40-series (40 mm pitch)" }
+              ]
+            },
+            "length": { "type": "number", "title": "Plate length along the slots (mm)", "default": 80.0, "minimum": 20.0, "maximum": 400.0 },
+            "width": { "type": "number", "title": "Plate width across the rows (mm)", "default": 40.0, "minimum": 15.0, "maximum": 400.0 },
+            "thickness": { "type": "number", "title": "Thickness (mm)", "default": 5.0, "minimum": 3.0, "maximum": 15.0 },
+            "rows": { "type": "integer", "title": "Extrusion slot rows spanned", "default": 2, "minimum": 1, "maximum": 6 },
+            "holes_per_row": { "type": "integer", "title": "Screw holes per row", "default": 2, "minimum": 1, "maximum": 10 },
+            "hole_pitch": { "type": "number", "title": "Hole pitch along the slot (mm)", "default": 40.0, "minimum": 5.0, "maximum": 400.0 },
+            "hole_diameter": { "type": "number", "title": "Screw hole diameter (mm, 0 = auto)", "default": 0.0, "minimum": 0.0, "maximum": 12.0 },
+            "head": {
+              "type": "string",
+              "title": "Screw head recess",
+              "default": "none",
+              "oneOf": [
+                { "const": "none", "title": "None (plain hole)" },
+                { "const": "counterbore", "title": "Counterbore" },
+                { "const": "countersink", "title": "Countersink" }
+              ]
+            },
+            "corner_radius": { "type": "number", "title": "Corner radius (mm, 0 = sharp)", "default": 0.0, "minimum": 0.0, "maximum": 50.0 },
+            "slot_tabs": { "type": "boolean", "title": "Slot alignment keys", "default": true },
+            "tab_width": { "type": "number", "title": "Slot key width (mm, 0 = auto)", "default": 0.0, "minimum": 0.0, "maximum": 12.0 },
+            "device_pattern": { "type": "boolean", "title": "Device hole pattern", "default": false },
+            "device_spacing_x": { "type": "number", "title": "Device hole spacing X (mm)", "default": 20.0, "minimum": 5.0, "maximum": 400.0 },
+            "device_spacing_y": { "type": "number", "title": "Device hole spacing Y (mm)", "default": 20.0, "minimum": 5.0, "maximum": 400.0 },
+            "device_hole_diameter": { "type": "number", "title": "Device hole diameter (mm)", "default": 3.4, "minimum": 2.0, "maximum": 12.0 }
           }
         }
       }

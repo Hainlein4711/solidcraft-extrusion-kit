@@ -1,0 +1,8 @@
+{
+  "entry": "slot-cover",
+  "params": { "series": "40", "length": 250.0, "style": "cable-arch" },
+  "expect": {
+    "reply": { "result": { "series": 40, "length": 250.0, "style": "cable-arch" } },
+    "model": { "body_count": 1 }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "entry": "mount-plate",
+  "params": {
+    "series": "30", "length": 120.0, "width": 60.0, "thickness": 6.0, "rows": 2, "holes_per_row": 3, "hole_pitch": 40.0,
+    "head": "counterbore", "corner_radius": 5.0, "slot_tabs": true,
+    "device_pattern": true, "device_spacing_x": 40.0, "device_spacing_y": 10.0, "device_hole_diameter": 3.4
+  },
+  "expect": {
+    "reply": { "result": { "series": 30, "screw_holes": 6, "head": "counterbore", "slot_keys": 4, "device_holes": 4 } },
+    "model": { "body_count": 1, "total": { "volume_mm3": 42028.158414 } },
+    "tolerance": 1e-5
+  }
+}

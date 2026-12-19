@@ -1,0 +1,5 @@
+{
+  "entry": "panel-clip",
+  "params": { "series": "20", "panel_thickness": 12.0 },
+  "expect": { "error": "invalid_input", "message": "must be between 2 and 10" }
+}

@@ -1,0 +1,12 @@
+{
+  "entry": "mount-plate",
+  "params": {
+    "series": "40", "length": 100.0, "width": 40.0, "rows": 1, "holes_per_row": 2, "hole_pitch": 60.0,
+    "head": "countersink", "corner_radius": 8.0
+  },
+  "expect": {
+    "reply": { "result": { "series": 40, "rows": 1, "screw_holes": 2, "hole_diameter": 6.4, "head": "countersink", "slot_keys": 1 } },
+    "model": { "body_count": 1, "total": { "volume_mm3": 19448.449218 } },
+    "tolerance": 1e-5
+  }
+}

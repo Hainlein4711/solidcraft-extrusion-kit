@@ -1,0 +1,5 @@
+{
+  "entry": "joining-plate",
+  "params": { "series": "20", "shape": "x-plate" },
+  "expect": { "error": "invalid_input", "message": "must be one of: straight, l-plate, t-plate" }
+}

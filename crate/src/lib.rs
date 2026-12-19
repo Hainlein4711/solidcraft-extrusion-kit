@@ -5,6 +5,7 @@ mod common;
 mod corner_bracket;
 mod end_cap;
 mod joining_plate;
+mod mount_plate;
 mod panel_clip;
 mod slot_cover;
 mod t_nut;
@@ -23,6 +24,7 @@ mod component {
     use crate::corner_bracket;
     use crate::end_cap;
     use crate::joining_plate;
+    use crate::mount_plate;
     use crate::panel_clip;
     use crate::slot_cover;
     use crate::t_nut;
@@ -41,6 +43,7 @@ mod component {
                 "slot-cover" => run_slot_cover(&params),
                 "joining-plate" => run_joining_plate(&params),
                 "panel-clip" => run_panel_clip(&params),
+                "mount-plate" => run_mount_plate(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             }
         }
@@ -52,7 +55,7 @@ mod component {
         for step in steps {
             let mut call = step.params.clone();
             if !step.creates && !step.uses_sketch && step.command.starts_with("solid.") {
-                if step.command == "solid.chamfer" {
+                if step.command == "solid.chamfer" || step.command == "solid.fillet" {
                     call["body"] = json!(body);
                 } else {
                     call["targets"] = json!([body]);
@@ -124,6 +127,13 @@ mod component {
         let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
         let body = run_steps(&panel_clip::steps(&r, origin), panel_clip::BODY)?;
         Ok(panel_clip::reply(&r, &body).to_string())
+    }
+
+    fn run_mount_plate(params: &Value) -> Result<String, PluginError> {
+        let r = mount_plate::request(params).map_err(from_plan)?;
+        let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
+        let body = run_steps(&mount_plate::steps(&r, origin), mount_plate::BODY)?;
+        Ok(mount_plate::reply(&r, &body).to_string())
     }
 
     fn created(reply: &str, fallback: &str) -> String {

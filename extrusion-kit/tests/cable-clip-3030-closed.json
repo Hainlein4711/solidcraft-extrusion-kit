@@ -1,0 +1,8 @@
+{
+  "entry": "cable-clip",
+  "params": { "series": "30", "cable_diameter": 25.0, "style": "closed" },
+  "expect": {
+    "reply": { "result": { "series": "30", "cable_diameter": 25.0, "style": "closed" } },
+    "model": { "body_count": 1 }
+  }
+}

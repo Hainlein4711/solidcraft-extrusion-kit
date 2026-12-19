@@ -1,0 +1,8 @@
+{
+  "entry": "corner-bracket",
+  "params": { "series": "4040", "leg_length": 80.0, "gussets": false, "slot_tabs": false },
+  "expect": {
+    "reply": { "result": { "series": "4040", "leg_length": 80.0 } },
+    "model": { "body_count": 1 }
+  }
+}

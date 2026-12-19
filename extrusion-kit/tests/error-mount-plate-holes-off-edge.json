@@ -1,0 +1,5 @@
+{
+  "entry": "mount-plate",
+  "params": { "series": "20", "rows": 2, "width": 20.0 },
+  "expect": { "error": "invalid_input", "message": "too narrow for 2 rows" }
+}

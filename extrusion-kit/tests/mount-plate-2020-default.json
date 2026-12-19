@@ -1,0 +1,9 @@
+{
+  "entry": "mount-plate",
+  "params": { "series": "20" },
+  "expect": {
+    "reply": { "result": { "series": 20, "plate": [80.0, 40.0, 5.0], "rows": 2, "screw_holes": 4, "hole_diameter": 5.3, "slot_keys": 2, "device_holes": 0 } },
+    "model": { "body_count": 1, "total": { "volume_mm3": 15740.203312 } },
+    "tolerance": 1e-5
+  }
+}

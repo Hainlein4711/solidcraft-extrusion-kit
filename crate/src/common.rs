@@ -143,3 +143,108 @@ pub fn cylinder_step(
         uses_sketch: false,
     }
 }
+
+/// The extrusion series offered by the series-based entries, by pitch in mm.
+pub const SERIES: &[&str] = &["20", "30", "40"];
+
+/// Reads the `series` choice as its pitch in mm (20, 30 or 40).
+pub fn series(params: &Value) -> Result<u32, PlanError> {
+    let s = choice(params, "series", "20", SERIES)?;
+    Ok(match s.as_str() {
+        "30" => 30,
+        "40" => 40,
+        _ => 20,
+    })
+}
+
+/// Recommended screw clearance hole (mm) for a flat plate on this series.
+pub fn series_hole(series: u32) -> f64 {
+    match series {
+        40 => 6.4,
+        _ => 5.3,
+    }
+}
+
+/// Width (mm) of an anti-rotation tab that registers in this series' slot.
+pub fn series_tab_width(series: u32) -> f64 {
+    match series {
+        30 | 40 => 7.6,
+        _ => 5.6,
+    }
+}
+
+/// Length (mm) of an anti-rotation tab along the slot.
+pub fn series_tab_length(series: u32) -> f64 {
+    (series as f64 * 0.45).min(10.0)
+}
+
+/// How far an anti-rotation tab stands off the plate face (mm).
+pub const TAB_HEIGHT: f64 = 1.8;
+/// Head recess diameter over the clearance hole (mm).
+pub const HEAD_ALLOWANCE: f64 = 3.6;
+/// Depth of a screw-head counterbore (mm).
+pub const COUNTERBORE_DEPTH: f64 = 2.4;
+const RECESS_OVERRUN: f64 = 1.0;
+
+/// An anti-rotation slot tab centred on `centre`, standing on the face at height `z`.
+pub fn slot_tab_step(centre: [f64; 2], z: f64, length: f64, width: f64) -> Step {
+    box_step(
+        false,
+        None,
+        [round(centre[0] - length / 2.0), round(centre[1] - width / 2.0), z],
+        [length, width, TAB_HEIGHT],
+        Some("join"),
+    )
+}
+
+/// Countersink cut into the Z = 0 face around a clearance hole through a plate.
+pub fn countersink_step(centre: [f64; 2], hole_diameter: f64, thickness: f64) -> Step {
+    Step {
+        command: "solid.cone",
+        params: json!({
+            "base": [centre[0], centre[1], -0.1],
+            "diameter": round(hole_diameter + HEAD_ALLOWANCE),
+            "top_diameter": round(hole_diameter),
+            "height": round((thickness * 0.45).clamp(1.4, 3.0) + 0.1),
+            "operation": "cut",
+        }),
+        creates: false,
+        uses_sketch: false,
+    }
+}
+
+/// Counterbore cut into the Z = 0 face around a clearance hole.
+pub fn counterbore_step(centre: [f64; 2], hole_diameter: f64) -> Step {
+    cylinder_step(
+        [centre[0], centre[1], -RECESS_OVERRUN],
+        round(hole_diameter + HEAD_ALLOWANCE),
+        COUNTERBORE_DEPTH + RECESS_OVERRUN,
+        None,
+        "cut",
+    )
+}
+
+/// Reads a whole-number field such as a hole or row count.
+pub fn count(
+    params: &Value,
+    key: &'static str,
+    default: u32,
+    range: (u32, u32),
+) -> Result<u32, PlanError> {
+    match params.get(key) {
+        None | Some(Value::Null) => Ok(default),
+        Some(v) => {
+            let n = v
+                .as_f64()
+                .ok_or_else(|| field(key, "must be a whole number"))?;
+            if n.fract() == 0.0 && n >= f64::from(range.0) && n <= f64::from(range.1) {
+                Ok(n as u32)
+            } else {
+                Err(field(
+                    key,
+                    format!("must be a whole number between {} and {}", range.0, range.1),
+                ))
+            }
+        }
+    }
+}

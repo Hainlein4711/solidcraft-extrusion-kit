@@ -1,0 +1,5 @@
+{
+  "entry": "cable-clip",
+  "params": { "series": "20", "cable_diameter": 30.0 },
+  "expect": { "error": "invalid_input", "message": "must be between 2.5 and 25" }
+}

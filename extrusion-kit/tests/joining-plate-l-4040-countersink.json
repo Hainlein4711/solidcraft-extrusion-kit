@@ -1,0 +1,8 @@
+{
+  "entry": "joining-plate",
+  "params": { "series": "40", "shape": "l-plate", "thickness": 10.0, "countersink": true, "slot_tabs": false },
+  "expect": {
+    "reply": { "result": { "series": 40, "shape": "l-plate" } },
+    "model": { "body_count": 1 }
+  }
+}

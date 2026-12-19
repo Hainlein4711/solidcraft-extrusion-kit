@@ -1,0 +1,5 @@
+{
+  "entry": "t-nut",
+  "params": { "series": "20", "thread": "M8" },
+  "expect": { "error": "invalid_input", "message": "must be one of: M3, M4, M5, M6" }
+}

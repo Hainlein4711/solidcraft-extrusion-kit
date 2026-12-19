@@ -12,7 +12,7 @@ pub struct Request {
     pub clearance: f64,
 }
 
-fn slot_dims(series: u32) -> (f64, f64, f64) {
+pub fn slot_dims(series: u32) -> (f64, f64, f64) {
     // (slot_mouth_w, cap_top_w, leg_depth)
     match series {
         30 => (8.0, 11.5, 4.5),
