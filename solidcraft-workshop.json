@@ -54,6 +54,18 @@
     {
       "path": "images/cable-clip.png",
       "role": "image"
+    },
+    {
+      "path": "images/slot-cover.png",
+      "role": "image"
+    },
+    {
+      "path": "images/joining-plate.png",
+      "role": "image"
+    },
+    {
+      "path": "images/panel-clip.png",
+      "role": "image"
     }
   ]
 }

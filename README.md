@@ -26,6 +26,12 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `extrusion-kit.cable-clip` | Twist-in slot cable clip (`open` C-clip or `closed` loop) for 20/30/40 series. |
 | `extrusion-kit.panel-clip` | Twist-in enclosure panel retainer clip for 2–10 mm acrylic/polycarbonate sheets. |
 
+### Preview (`v0.2.0`)
+
+| Slot cover | Joining plate | Panel clip |
+|---|---|---|
+| ![Slot cover](images/slot-cover.png) | ![Joining plate](images/joining-plate.png) | ![Panel clip](images/panel-clip.png) |
+
 ## Feedback
 
 Found a bug or missing an extrusion profile? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/extrusion-kit) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-extrusion-kit/issues).
