@@ -1,7 +1,7 @@
 {
   "id": "extrusion-kit",
   "name": "Extrusion Kit",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "min_host_version": "0.68.0",
   "description": "Parametric 2020–4040 aluminum extrusion frames and parts: frames with a cut list from sketch lines, end caps, 90° corner brackets, T-nuts, cable clips, slot covers, joining, mount plates and panel clips.",
   "capabilities": [
@@ -60,30 +60,37 @@
               "oneOf": [
                 {
                   "const": "2020",
-                  "title": "2020 (20 × 20 mm)"
+                  "title": "2020 (20 × 20 mm)",
+                  "x-solidcraft-image": "choices/prof-2020.png"
                 },
                 {
                   "const": "2040",
-                  "title": "2040 (20 × 40 mm)"
+                  "title": "2040 (20 × 40 mm)",
+                  "x-solidcraft-image": "choices/prof-2040.png"
                 },
                 {
                   "const": "2060",
-                  "title": "2060 (20 × 60 mm)"
+                  "title": "2060 (20 × 60 mm)",
+                  "x-solidcraft-image": "choices/prof-2060.png"
                 },
                 {
                   "const": "4040",
-                  "title": "4040 (40 × 40 mm)"
+                  "title": "4040 (40 × 40 mm)",
+                  "x-solidcraft-image": "choices/prof-4040.png"
                 },
                 {
                   "const": "3030",
-                  "title": "3030 (30 × 30 mm)"
+                  "title": "3030 (30 × 30 mm)",
+                  "x-solidcraft-image": "choices/prof-3030.png"
                 },
                 {
                   "const": "3060",
-                  "title": "3060 (30 × 60 mm)"
+                  "title": "3060 (30 × 60 mm)",
+                  "x-solidcraft-image": "choices/prof-3060.png"
                 }
               ],
-              "x-solidcraft-section": "Profile & variant"
+              "x-solidcraft-section": "Profile & variant",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             },
             "slot_type": {
               "type": "string",
@@ -92,13 +99,16 @@
               "oneOf": [
                 {
                   "const": "t-slot",
-                  "title": "T-Slot (Bosch / standard)"
+                  "title": "T-Slot (Bosch / standard)",
+                  "x-solidcraft-image": "choices/slot-t.png"
                 },
                 {
                   "const": "v-slot",
-                  "title": "V-Slot"
+                  "title": "V-Slot",
+                  "x-solidcraft-image": "choices/slot-v.png"
                 }
-              ]
+              ],
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             },
             "variant": {
               "type": "string",
@@ -150,7 +160,8 @@
               "default": 0.15,
               "minimum": 0.0,
               "maximum": 0.8,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             },
             "slot_nubs": {
               "type": "boolean",
@@ -218,7 +229,8 @@
                   "title": "4040 (40 mm)"
                 }
               ],
-              "x-solidcraft-section": "Dimensions"
+              "x-solidcraft-section": "Dimensions",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             },
             "leg_length": {
               "type": "number",
@@ -287,7 +299,8 @@
                   "title": "40-series (8 mm slot)"
                 }
               ],
-              "x-solidcraft-section": "Specification"
+              "x-solidcraft-section": "Specification",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             },
             "thread": {
               "type": "string",
@@ -342,7 +355,8 @@
               "default": 0.15,
               "minimum": 0.0,
               "maximum": 0.6,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             }
           },
           "x-solidcraft-submit-label": "Create T-Nut",
@@ -376,7 +390,8 @@
                   "title": "40-series (8 mm slot)"
                 }
               ],
-              "x-solidcraft-section": "Dimensions"
+              "x-solidcraft-section": "Dimensions",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             },
             "cable_diameter": {
               "type": "number",
@@ -450,7 +465,8 @@
                   "title": "40-series (8 mm slot)"
                 }
               ],
-              "x-solidcraft-section": "Dimensions"
+              "x-solidcraft-section": "Dimensions",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             },
             "length": {
               "type": "number",
@@ -481,7 +497,8 @@
               "default": 0.15,
               "minimum": 0.0,
               "maximum": 0.5,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             }
           },
           "x-solidcraft-submit-label": "Create Slot Cover",
@@ -514,7 +531,8 @@
                   "title": "40-series (40 mm pitch)"
                 }
               ],
-              "x-solidcraft-section": "Geometry"
+              "x-solidcraft-section": "Geometry",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             },
             "shape": {
               "type": "string",
@@ -594,7 +612,8 @@
                   "title": "40-series (8 mm slot)"
                 }
               ],
-              "x-solidcraft-section": "Dimensions"
+              "x-solidcraft-section": "Dimensions",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             },
             "panel_thickness": {
               "type": "number",
@@ -626,7 +645,8 @@
               "default": 0.2,
               "minimum": 0.0,
               "maximum": 0.6,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             },
             "screw_hole": {
               "type": "boolean",
@@ -666,7 +686,8 @@
                   "title": "40-series (40 mm pitch)"
                 }
               ],
-              "x-solidcraft-section": "Plate & slot grid"
+              "x-solidcraft-section": "Plate & slot grid",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             },
             "length": {
               "type": "number",
@@ -828,8 +849,15 @@
               "title": "Frame lines",
               "description": "The straight sketch lines (2D or 3D sketch) to lay extrusion members along, all from one sketch",
               "minItems": 1,
-              "items": { "type": "object" },
-              "x-solidcraft-selection": { "version": 1, "accept": ["sketch_curve"] },
+              "items": {
+                "type": "object"
+              },
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "sketch_curve"
+                ]
+              },
               "x-solidcraft-section": "Frame lines"
             },
             "profile": {
@@ -837,29 +865,61 @@
               "title": "Profile",
               "default": "2020",
               "oneOf": [
-                { "const": "2020", "title": "2020 (20 × 20 mm, slot 6)" },
-                { "const": "2040", "title": "2040 (20 × 40 mm, slot 6)" },
-                { "const": "3030", "title": "3030 (30 × 30 mm, slot 8)" },
-                { "const": "4040", "title": "4040 (40 × 40 mm, slot 8)" }
+                {
+                  "const": "2020",
+                  "title": "2020 (20 × 20 mm, slot 6)",
+                  "x-solidcraft-image": "choices/prof-2020.png"
+                },
+                {
+                  "const": "2040",
+                  "title": "2040 (20 × 40 mm, slot 6)",
+                  "x-solidcraft-image": "choices/prof-2040.png"
+                },
+                {
+                  "const": "3030",
+                  "title": "3030 (30 × 30 mm, slot 8)",
+                  "x-solidcraft-image": "choices/prof-3030.png"
+                },
+                {
+                  "const": "4040",
+                  "title": "4040 (40 × 40 mm, slot 8)",
+                  "x-solidcraft-image": "choices/prof-4040.png"
+                }
               ],
-              "x-solidcraft-section": "Profile"
+              "x-solidcraft-section": "Profile",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             },
             "slot_type": {
               "type": "string",
               "title": "Slot type",
               "default": "t-slot",
               "oneOf": [
-                { "const": "t-slot", "title": "T-Slot (Bosch / standard)" },
-                { "const": "v-slot", "title": "V-Slot" }
-              ]
+                {
+                  "const": "t-slot",
+                  "title": "T-Slot (Bosch / standard)",
+                  "x-solidcraft-image": "choices/slot-t.png"
+                },
+                {
+                  "const": "v-slot",
+                  "title": "V-Slot",
+                  "x-solidcraft-image": "choices/slot-v.png"
+                }
+              ],
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-extrusion-kit#readme"
             },
             "corner": {
               "type": "string",
               "title": "Corner joints",
               "default": "butt",
               "oneOf": [
-                { "const": "butt", "title": "Butt joint (square cuts)" },
-                { "const": "mitre", "title": "Mitre (45° cuts)" }
+                {
+                  "const": "butt",
+                  "title": "Butt joint (square cuts)"
+                },
+                {
+                  "const": "mitre",
+                  "title": "Mitre (45° cuts)"
+                }
               ],
               "x-solidcraft-section": "Corners"
             },
@@ -879,7 +939,9 @@
               "unit": "mm"
             }
           },
-          "required": ["lines"],
+          "required": [
+            "lines"
+          ],
           "x-solidcraft-submit-label": "Create Frame",
           "x-solidcraft-icon": "icons/frame-builder.svg",
           "x-solidcraft-sections": "collapsible"

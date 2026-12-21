@@ -81,8 +81,16 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
             format!("must be 0 (auto) or at least {MIN_HOLE} mm"),
         ));
     }
-    let hole_diameter = if hd_in <= 0.0 { series_hole(series) } else { hd_in };
-    let tab_width = if tw_in <= 0.0 { series_tab_width(series) } else { tw_in };
+    let hole_diameter = if hd_in <= 0.0 {
+        series_hole(series)
+    } else {
+        hd_in
+    };
+    let tab_width = if tw_in <= 0.0 {
+        series_tab_width(series)
+    } else {
+        tw_in
+    };
 
     let r = Request {
         series,
@@ -125,7 +133,10 @@ fn check_plate(r: &Request) -> Result<(), PlanError> {
     if r.corner_radius >= half {
         return Err(field(
             "corner_radius",
-            format!("must be less than half the plate's shorter side ({} mm)", round(half)),
+            format!(
+                "must be less than half the plate's shorter side ({} mm)",
+                round(half)
+            ),
         ));
     }
     Ok(())
@@ -173,7 +184,9 @@ fn check_screw_holes(r: &Request) -> Result<(), PlanError> {
     {
         return Err(field(
             "corner_radius",
-            format!("too large: the rounded corners leave less than {EDGE_WALL} mm of material around the screw holes"),
+            format!(
+                "too large: the rounded corners leave less than {EDGE_WALL} mm of material around the screw holes"
+            ),
         ));
     }
     Ok(())
@@ -247,7 +260,9 @@ fn check_device_holes(r: &Request) -> Result<(), PlanError> {
     if holes.iter().any(|&p| outline_clearance(r, p) < reach - EPS) {
         return Err(field(
             "corner_radius",
-            format!("too large: the rounded corners leave less than {EDGE_WALL} mm of material around the device holes"),
+            format!(
+                "too large: the rounded corners leave less than {EDGE_WALL} mm of material around the device holes"
+            ),
         ));
     }
     let screw_reach = r.head_diameter() / 2.0 + d / 2.0 + EDGE_WALL;
@@ -258,7 +273,9 @@ fn check_device_holes(r: &Request) -> Result<(), PlanError> {
     {
         return Err(field(
             "device_pattern",
-            format!("the device holes come closer than {EDGE_WALL} mm to the screw holes: change device_spacing_x or device_spacing_y"),
+            format!(
+                "the device holes come closer than {EDGE_WALL} mm to the screw holes: change device_spacing_x or device_spacing_y"
+            ),
         ));
     }
     let keys = key_rects(r);
@@ -268,7 +285,9 @@ fn check_device_holes(r: &Request) -> Result<(), PlanError> {
     {
         return Err(field(
             "device_pattern",
-            format!("the device holes come closer than {EDGE_WALL} mm to the slot keys: change device_spacing_x or device_spacing_y, or turn slot_tabs off"),
+            format!(
+                "the device holes come closer than {EDGE_WALL} mm to the slot keys: change device_spacing_x or device_spacing_y, or turn slot_tabs off"
+            ),
         ));
     }
     Ok(())
@@ -291,7 +310,10 @@ fn screw_holes(r: &Request) -> Vec<[f64; 2]> {
     let mut out = Vec::new();
     for y in row_lines(r) {
         for j in 0..r.holes_per_row {
-            out.push([round(r.length / 2.0 + centred(j, r.holes_per_row, r.hole_pitch)), y]);
+            out.push([
+                round(r.length / 2.0 + centred(j, r.holes_per_row, r.hole_pitch)),
+                y,
+            ]);
         }
     }
     out
@@ -371,7 +393,13 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
     let mut out = Vec::new();
 
     // Plate on Z = 0 .. t; the screw heads sit on Z = 0, the extrusion against Z = t.
-    out.push(box_step(true, Some(BODY), [origin_x, 0.0, 0.0], [l, w, t], None));
+    out.push(box_step(
+        true,
+        Some(BODY),
+        [origin_x, 0.0, 0.0],
+        [l, w, t],
+        None,
+    ));
 
     if r.corner_radius > 0.0 {
         let z = round(t / 2.0);
@@ -490,7 +518,11 @@ mod tests {
         assert_eq!(s[0].params["body_name"], BODY);
         assert_eq!(s[0].params["corner"], json!([0.0, 0.0, 0.0]));
         assert_eq!(
-            [&s[0].params["length"], &s[0].params["width"], &s[0].params["height"]],
+            [
+                &s[0].params["length"],
+                &s[0].params["width"],
+                &s[0].params["height"]
+            ],
             [&json!(80.0), &json!(40.0), &json!(5.0)]
         );
         // One hole line per slot centre line (Y = 10, 30), 40 mm pitch along the slot.
@@ -510,22 +542,33 @@ mod tests {
             json!({"length": 9.0, "width": 5.6, "height": 1.8, "corner": [35.5, 7.2, 5.0], "operation": "join"})
         );
         assert_eq!(keys[1].params["corner"], json!([35.5, 27.2, 5.0]));
-        assert!(s.iter().all(|st| st.command != "solid.fillet" && st.command != "solid.cone"));
+        assert!(
+            s.iter()
+                .all(|st| st.command != "solid.fillet" && st.command != "solid.cone")
+        );
     }
 
     #[test]
     fn holes_follow_the_series_grid_and_screw_size() {
-        let s = plan(json!({"series": "40", "rows": 2, "width": 100.0, "length": 120.0,
-            "holes_per_row": 3, "hole_pitch": 40.0, "slot_tabs": false}));
+        let s = plan(
+            json!({"series": "40", "rows": 2, "width": 100.0, "length": 120.0,
+            "holes_per_row": 3, "hole_pitch": 40.0, "slot_tabs": false}),
+        );
         assert_eq!(
             holes_of(&s, 6.4),
             vec![
-                [20.0, 30.0], [60.0, 30.0], [100.0, 30.0],
-                [20.0, 70.0], [60.0, 70.0], [100.0, 70.0],
+                [20.0, 30.0],
+                [60.0, 30.0],
+                [100.0, 30.0],
+                [20.0, 70.0],
+                [60.0, 70.0],
+                [100.0, 70.0],
             ]
         );
         assert!(joins(&s).is_empty());
-        let s30 = plan(json!({"series": "30", "rows": 1, "width": 30.0, "holes_per_row": 1, "slot_tabs": false}));
+        let s30 = plan(
+            json!({"series": "30", "rows": 1, "width": 30.0, "holes_per_row": 1, "slot_tabs": false}),
+        );
         assert_eq!(holes_of(&s30, 5.3), vec![[40.0, 15.0]]);
         let custom = plan(json!({"hole_diameter": 4.5, "slot_tabs": false}));
         assert_eq!(holes_of(&custom, 4.5).len(), 4);
@@ -536,10 +579,12 @@ mod tests {
         let cb = plan(json!({"head": "counterbore"}));
         let bores = holes_of(&cb, 8.9);
         assert_eq!(bores.len(), 4);
-        assert!(cuts(&cb, "solid.cylinder")
-            .iter()
-            .filter(|st| st.params["diameter"] == json!(8.9))
-            .all(|st| st.params["height"] == json!(3.4) && st.params["base"][2] == json!(-1.0)));
+        assert!(
+            cuts(&cb, "solid.cylinder")
+                .iter()
+                .filter(|st| st.params["diameter"] == json!(8.9))
+                .all(|st| st.params["height"] == json!(3.4) && st.params["base"][2] == json!(-1.0))
+        );
         let cs = plan(json!({"head": "countersink"}));
         let cones = cuts(&cs, "solid.cone");
         assert_eq!(cones.len(), 4);
@@ -562,7 +607,10 @@ mod tests {
                 "tangent_chain": false
             })
         );
-        assert_eq!(s.iter().filter(|st| st.command == "solid.fillet").count(), 1);
+        assert_eq!(
+            s.iter().filter(|st| st.command == "solid.fillet").count(),
+            1
+        );
     }
 
     #[test]
@@ -603,16 +651,26 @@ mod tests {
         // Two 20-series rows are 20 mm apart: a 20 mm wide plate puts holes on its edges.
         assert_eq!(field_of(json!({"width": 20.0})), "width");
         assert_eq!(field_of(json!({"length": 40.0})), "length");
-        assert_eq!(field_of(json!({"hole_pitch": 6.0, "slot_tabs": false})), "hole_pitch");
+        assert_eq!(
+            field_of(json!({"hole_pitch": 6.0, "slot_tabs": false})),
+            "hole_pitch"
+        );
         // Keys between holes need room: 9 mm key + hole + 1 mm gaps.
         assert_eq!(field_of(json!({"hole_pitch": 15.0})), "hole_pitch");
         assert_eq!(field_of(json!({"corner_radius": 20.0})), "corner_radius");
         // Less than half the side, but the round cuts into a countersink's 2 mm of material.
-        let corner = |r: f64| field_of(json!({"length": 60.0, "head": "countersink", "corner_radius": r}));
+        let corner =
+            |r: f64| field_of(json!({"length": 60.0, "head": "countersink", "corner_radius": r}));
         assert_eq!(corner(19.0), "corner_radius");
         assert_eq!(corner(15.0), "ok");
-        assert_eq!(field_of(json!({"head": "counterbore", "thickness": 3.5})), "thickness");
-        assert_eq!(field_of(json!({"head": "counterbore", "thickness": 4.0})), "ok");
+        assert_eq!(
+            field_of(json!({"head": "counterbore", "thickness": 3.5})),
+            "thickness"
+        );
+        assert_eq!(
+            field_of(json!({"head": "counterbore", "thickness": 4.0})),
+            "ok"
+        );
         assert_eq!(field_of(json!({"rows": 2.5})), "rows");
         assert_eq!(field_of(json!({"rows": 0})), "rows");
         assert_eq!(field_of(json!({"holes_per_row": 99})), "holes_per_row");
@@ -626,15 +684,23 @@ mod tests {
         assert_eq!(field_of(json!({"tab_width": 6.0})), "tab_width");
         assert_eq!(field_of(json!({"tab_width": 1.0})), "tab_width");
         assert_eq!(field_of(json!({"tab_width": 5.0})), "ok");
-        assert_eq!(field_of(json!({"series": "30", "tab_width": 7.9, "width": 60.0})), "ok");
-        assert_eq!(field_of(json!({"tab_width": 6.0, "slot_tabs": false})), "ok");
+        assert_eq!(
+            field_of(json!({"series": "30", "tab_width": 7.9, "width": 60.0})),
+            "ok"
+        );
+        assert_eq!(
+            field_of(json!({"tab_width": 6.0, "slot_tabs": false})),
+            "ok"
+        );
         // A single hole on a short plate leaves no room for a key beside it.
         assert_eq!(
             field_of(json!({"holes_per_row": 1, "rows": 1, "width": 20.0, "length": 20.0})),
             "slot_tabs"
         );
         assert_eq!(
-            field_of(json!({"holes_per_row": 1, "rows": 1, "width": 20.0, "length": 20.0, "slot_tabs": false})),
+            field_of(
+                json!({"holes_per_row": 1, "rows": 1, "width": 20.0, "length": 20.0, "slot_tabs": false})
+            ),
             "ok"
         );
         let r = request(&json!({"tab_width": 5.0})).unwrap();
@@ -654,11 +720,20 @@ mod tests {
         // X = 40 +- 20 lands on the extrusion screw holes at X = 20 and 60.
         assert_eq!(on(json!({"device_spacing_x": 40.0})), "device_pattern");
         // X = 40 +- 4 cuts into the slot keys at X = 35.5 .. 44.5.
-        assert_eq!(on(json!({"device_spacing_x": 8.0, "device_spacing_y": 20.0})), "device_pattern");
-        assert_eq!(on(json!({"device_spacing_x": 8.0, "device_spacing_y": 20.0, "slot_tabs": false})), "ok");
+        assert_eq!(
+            on(json!({"device_spacing_x": 8.0, "device_spacing_y": 20.0})),
+            "device_pattern"
+        );
+        assert_eq!(
+            on(json!({"device_spacing_x": 8.0, "device_spacing_y": 20.0, "slot_tabs": false})),
+            "ok"
+        );
         assert_eq!(on(json!({"device_spacing_x": 78.0})), "device_spacing_x");
         assert_eq!(on(json!({"device_spacing_y": 38.0})), "device_spacing_y");
-        assert_eq!(on(json!({"device_spacing_x": 5.0, "device_hole_diameter": 4.0})), "device_spacing_x");
+        assert_eq!(
+            on(json!({"device_spacing_x": 5.0, "device_hole_diameter": 4.0})),
+            "device_spacing_x"
+        );
         // Off without the toggle: the same numbers are not checked.
         assert_eq!(field_of(json!({"device_spacing_x": 40.0})), "ok");
     }
@@ -681,14 +756,42 @@ mod tests {
     #[test]
     fn hostile_params_never_panic() {
         let keys = [
-            "series", "length", "width", "thickness", "rows", "holes_per_row", "hole_pitch",
-            "hole_diameter", "head", "corner_radius", "slot_tabs", "tab_width", "device_pattern",
-            "device_spacing_x", "device_spacing_y", "device_hole_diameter",
+            "series",
+            "length",
+            "width",
+            "thickness",
+            "rows",
+            "holes_per_row",
+            "hole_pitch",
+            "hole_diameter",
+            "head",
+            "corner_radius",
+            "slot_tabs",
+            "tab_width",
+            "device_pattern",
+            "device_spacing_x",
+            "device_spacing_y",
+            "device_hole_diameter",
         ];
         let values = [
-            json!(null), json!(true), json!(-1), json!(0), json!(0.5), json!(1e308), json!(-1e308),
-            json!(u64::MAX), json!(i64::MIN), json!(""), json!("20"), json!("40"), json!("NaN"),
-            json!([1, 2]), json!({"a": 1}), json!(3.0), json!(400.0), json!(12.0),
+            json!(null),
+            json!(true),
+            json!(-1),
+            json!(0),
+            json!(0.5),
+            json!(1e308),
+            json!(-1e308),
+            json!(u64::MAX),
+            json!(i64::MIN),
+            json!(""),
+            json!("20"),
+            json!("40"),
+            json!("NaN"),
+            json!([1, 2]),
+            json!({"a": 1}),
+            json!(3.0),
+            json!(400.0),
+            json!(12.0),
         ];
         for key in keys {
             for v in &values {
@@ -707,8 +810,10 @@ mod tests {
             assert!(request(&p).is_err());
         }
         // The largest grid stays a valid, bounded plan.
-        let big = request(&json!({"rows": 6, "holes_per_row": 10, "width": 400.0, "length": 400.0,
-            "hole_pitch": 38.0, "series": "40", "head": "counterbore", "device_pattern": true}))
+        let big = request(
+            &json!({"rows": 6, "holes_per_row": 10, "width": 400.0, "length": 400.0,
+            "hole_pitch": 38.0, "series": "40", "head": "counterbore", "device_pattern": true}),
+        )
         .unwrap();
         assert!(steps(&big, 0.0).len() < 200);
     }

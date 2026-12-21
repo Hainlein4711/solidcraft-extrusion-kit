@@ -1,6 +1,8 @@
 use serde_json::{Value, json};
 
-use crate::common::{PlanError, Step, boolean, box_step, choice, cylinder_step, field, number, round};
+use crate::common::{
+    PlanError, Step, boolean, box_step, choice, cylinder_step, field, number, round,
+};
 
 const OVERRUN: f64 = 1.0;
 
@@ -121,7 +123,8 @@ mod tests {
 
     #[test]
     fn builds_panel_clip() {
-        let r = request(&json!({"series": "20", "panel_thickness": 3.0, "screw_hole": true})).unwrap();
+        let r =
+            request(&json!({"series": "20", "panel_thickness": 3.0, "screw_hole": true})).unwrap();
         assert!(steps(&r, 0.0)[0].creates);
     }
 }

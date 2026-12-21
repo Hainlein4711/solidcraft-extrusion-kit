@@ -52,7 +52,13 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
     if r.style == "cable-arch" {
         let arch_h = (slot_w * 0.65).clamp(4.0, 7.0);
         // Flat base strip with central raised arch channel
-        out.push(box_step(true, Some(BODY), [origin_x, 0.0, 0.0], [len, cap_w, cap_t], None));
+        out.push(box_step(
+            true,
+            Some(BODY),
+            [origin_x, 0.0, 0.0],
+            [len, cap_w, cap_t],
+            None,
+        ));
         out.push(box_step(
             false,
             None,
@@ -63,12 +69,26 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
         out.push(box_step(
             false,
             None,
-            [round(origin_x - 0.5), round((cap_w - (slot_w - 2.6)) / 2.0), 0.0],
-            [round(len + 1.0), round(slot_w - 2.6), round(cap_t + arch_h - 1.4)],
+            [
+                round(origin_x - 0.5),
+                round((cap_w - (slot_w - 2.6)) / 2.0),
+                0.0,
+            ],
+            [
+                round(len + 1.0),
+                round(slot_w - 2.6),
+                round(cap_t + arch_h - 1.4),
+            ],
             Some("cut"),
         ));
     } else {
-        out.push(box_step(true, Some(BODY), [origin_x, 0.0, 0.0], [len, cap_w, cap_t], None));
+        out.push(box_step(
+            true,
+            Some(BODY),
+            [origin_x, 0.0, 0.0],
+            [len, cap_w, cap_t],
+            None,
+        ));
     }
 
     // Two snap-in barb legs on +Z (print upside down on Z = 0 without supports)
@@ -97,7 +117,11 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
     out.push(box_step(
         false,
         None,
-        [origin_x, round(y_right + leg_t - 0.1), round(cap_t + leg_d - 1.2)],
+        [
+            origin_x,
+            round(y_right + leg_t - 0.1),
+            round(cap_t + leg_d - 1.2),
+        ],
         [len, 0.55, 1.2],
         Some("join"),
     ));

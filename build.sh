@@ -8,5 +8,5 @@ wasm-tools component new crate/target/wasm32-unknown-unknown/release/extrusion_k
 "$CLI" plugin check extrusion-kit
 "$CLI" plugin test extrusion-kit --require-cases
 rm -f extrusion-kit.zip
-(cd extrusion-kit && zip -rq ../extrusion-kit.zip plugin.json extrusion-kit.wasm icons)
+(cd extrusion-kit && zip -rq ../extrusion-kit.zip plugin.json extrusion-kit.wasm icons choices)
 echo "done: extrusion-kit.zip"

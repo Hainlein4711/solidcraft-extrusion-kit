@@ -1,6 +1,8 @@
 use serde_json::{Value, json};
 
-use crate::common::{PlanError, Step, boolean, box_step, choice, cylinder_step, field, number, round};
+use crate::common::{
+    PlanError, Step, boolean, box_step, choice, cylinder_step, field, number, round,
+};
 
 const OVERRUN: f64 = 1.0;
 pub const BODY: &str = "Extrusion corner bracket";
@@ -57,7 +59,13 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
     let mut out = Vec::new();
 
     // Horizontal leg along +X on Z = 0 .. t
-    out.push(box_step(true, Some(BODY), [origin_x, 0.0, 0.0], [l, w, t], None));
+    out.push(box_step(
+        true,
+        Some(BODY),
+        [origin_x, 0.0, 0.0],
+        [l, w, t],
+        None,
+    ));
     // Vertical leg along +Z on X = origin_x .. origin_x + t
     out.push(box_step(
         false,

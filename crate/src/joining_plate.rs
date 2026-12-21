@@ -24,7 +24,12 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
         return Err(field("params", "must be an object"));
     }
     let series = read_series(params)?;
-    let shape = choice(params, "shape", "t-plate", &["straight", "l-plate", "t-plate"])?;
+    let shape = choice(
+        params,
+        "shape",
+        "t-plate",
+        &["straight", "l-plate", "t-plate"],
+    )?;
     let thickness = number(params, "thickness", 5.0, (3.0, 10.0))?;
     let hd_in = number(params, "hole_diameter", 0.0, (0.0, 10.0))?;
     let hole_diameter = if hd_in <= 0.0 {
@@ -54,14 +59,26 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
     match r.shape.as_str() {
         "straight" => {
             let l = round(p * 3.0);
-            out.push(box_step(true, Some(BODY), [origin_x, 0.0, 0.0], [l, p, t], None));
+            out.push(box_step(
+                true,
+                Some(BODY),
+                [origin_x, 0.0, 0.0],
+                [l, p, t],
+                None,
+            ));
             for i in 0..3 {
                 holes.push([round(origin_x + (i as f64 + 0.5) * p), round(p / 2.0)]);
             }
         }
         "l-plate" => {
             let arm = round(p * 3.0);
-            out.push(box_step(true, Some(BODY), [origin_x, 0.0, 0.0], [arm, p, t], None));
+            out.push(box_step(
+                true,
+                Some(BODY),
+                [origin_x, 0.0, 0.0],
+                [arm, p, t],
+                None,
+            ));
             out.push(box_step(
                 false,
                 None,
@@ -79,7 +96,13 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
         _ => {
             // t-plate: 3-pitch crossbar (3*p x p), 2-pitch stem (+Y)
             let cross = round(p * 3.0);
-            out.push(box_step(true, Some(BODY), [origin_x, 0.0, 0.0], [cross, p, t], None));
+            out.push(box_step(
+                true,
+                Some(BODY),
+                [origin_x, 0.0, 0.0],
+                [cross, p, t],
+                None,
+            ));
             out.push(box_step(
                 false,
                 None,
@@ -146,7 +169,8 @@ mod tests {
 
     #[test]
     fn slot_tab_and_countersink_keep_their_shape() {
-        let r = request(&json!({"series": "30", "shape": "straight", "countersink": true})).unwrap();
+        let r =
+            request(&json!({"series": "30", "shape": "straight", "countersink": true})).unwrap();
         assert_eq!(r.hole_diameter, 5.3);
         let s = steps(&r, 0.0);
         // box, tab, then hole + countersink for each of the 3 holes
