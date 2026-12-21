@@ -3,9 +3,9 @@
   "id": "extrusion-kit",
   "name": "Extrusion Kit",
   "kind": "plugin",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "licence": "Apache-2.0",
-  "min_app_version": "0.57.0",
+  "min_app_version": "0.68.0",
   "summary": "Printable parts for 2020–4040 V-slot and T-slot frames: end caps, corner brackets, joining and mount plates, T-nuts, slot covers, cable and panel clips.",
   "description": "README.md",
   "category": "parts",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "extrusion-kit-0.3.1.zip",
+      "asset": "extrusion-kit-0.3.2.zip",
       "role": "package"
     },
     {

@@ -1,10 +1,12 @@
 {
   "id": "extrusion-kit",
   "name": "Extrusion Kit",
-  "version": "0.3.1",
-  "min_host_version": "0.57.0",
+  "version": "0.3.2",
+  "min_host_version": "0.68.0",
   "description": "Parametric 2020/2040/2060/3030/3060/4040 aluminum extrusion parts: end caps, 90° corner brackets, T-nuts, cable clips, slot covers, joining plates, mount plates, and panel retainer clips.",
-  "capabilities": ["commands@0.2"],
+  "capabilities": [
+    "commands@0.2"
+  ],
   "runtime": {
     "module": "extrusion-kit.wasm",
     "commands": [
@@ -18,12 +20,23 @@
       "sketch.line",
       "sketch.polygon.circumscribed",
       "sketch.finish",
-      "solid.extrude"
+      "solid.extrude",
+      "view.fit"
     ],
     "ribbon_groups": [
       {
         "label": "Extrusion Kit",
-        "entries": ["end-cap", "corner-bracket", "joining-plate", "mount-plate", "t-nut", "slot-cover", "cable-clip", "panel-clip"]
+        "entries": [
+          "end-cap",
+          "corner-bracket",
+          "joining-plate",
+          "mount-plate",
+          "t-nut",
+          "slot-cover",
+          "cable-clip",
+          "panel-clip"
+        ],
+        "icon": "icons/extrusion-kit.svg"
       }
     ],
     "entries": [
@@ -40,21 +53,46 @@
               "title": "Profile size",
               "default": "2020",
               "oneOf": [
-                { "const": "2020", "title": "2020 (20 × 20 mm)" },
-                { "const": "2040", "title": "2040 (20 × 40 mm)" },
-                { "const": "2060", "title": "2060 (20 × 60 mm)" },
-                { "const": "4040", "title": "4040 (40 × 40 mm)" },
-                { "const": "3030", "title": "3030 (30 × 30 mm)" },
-                { "const": "3060", "title": "3060 (30 × 60 mm)" }
-              ]
+                {
+                  "const": "2020",
+                  "title": "2020 (20 × 20 mm)"
+                },
+                {
+                  "const": "2040",
+                  "title": "2040 (20 × 40 mm)"
+                },
+                {
+                  "const": "2060",
+                  "title": "2060 (20 × 60 mm)"
+                },
+                {
+                  "const": "4040",
+                  "title": "4040 (40 × 40 mm)"
+                },
+                {
+                  "const": "3030",
+                  "title": "3030 (30 × 30 mm)"
+                },
+                {
+                  "const": "3060",
+                  "title": "3060 (30 × 60 mm)"
+                }
+              ],
+              "x-solidcraft-section": "Profile & variant"
             },
             "slot_type": {
               "type": "string",
               "title": "Slot type",
               "default": "t-slot",
               "oneOf": [
-                { "const": "t-slot", "title": "T-Slot (Bosch / standard)" },
-                { "const": "v-slot", "title": "V-Slot" }
+                {
+                  "const": "t-slot",
+                  "title": "T-Slot (Bosch / standard)"
+                },
+                {
+                  "const": "v-slot",
+                  "title": "V-Slot"
+                }
               ]
             },
             "variant": {
@@ -62,33 +100,52 @@
               "title": "Cap variant",
               "default": "standard",
               "oneOf": [
-                { "const": "standard", "title": "Standard press-fit cap" },
-                { "const": "foot", "title": "Foot cap (with pad recess)" },
-                { "const": "cable", "title": "Cable pass-through cap" },
-                { "const": "mount-tab", "title": "Mounting tab cap" },
-                { "const": "screw", "title": "Center screw-mount cap" }
+                {
+                  "const": "standard",
+                  "title": "Standard press-fit cap"
+                },
+                {
+                  "const": "foot",
+                  "title": "Foot cap (with pad recess)"
+                },
+                {
+                  "const": "cable",
+                  "title": "Cable pass-through cap"
+                },
+                {
+                  "const": "mount-tab",
+                  "title": "Mounting tab cap"
+                },
+                {
+                  "const": "screw",
+                  "title": "Center screw-mount cap"
+                }
               ]
             },
             "cap_thickness": {
               "type": "number",
-              "title": "Cap thickness (mm)",
+              "title": "Cap thickness",
               "default": 4.0,
               "minimum": 2.0,
-              "maximum": 25.0
+              "maximum": 25.0,
+              "x-solidcraft-section": "Dimensions & fit",
+              "unit": "mm"
             },
             "peg_depth": {
               "type": "number",
-              "title": "Center peg depth (mm)",
+              "title": "Center peg depth",
               "default": 8.0,
               "minimum": 0.0,
-              "maximum": 25.0
+              "maximum": 25.0,
+              "unit": "mm"
             },
             "clearance": {
               "type": "number",
-              "title": "Press-fit clearance (mm)",
+              "title": "Press-fit clearance",
               "default": 0.15,
               "minimum": 0.0,
-              "maximum": 0.8
+              "maximum": 0.8,
+              "unit": "mm"
             },
             "slot_nubs": {
               "type": "boolean",
@@ -97,19 +154,37 @@
             },
             "hole_diameter": {
               "type": "number",
-              "title": "Hole diameter (mm, screw/cable/tab)",
+              "title": "Hole diameter (screw/cable/tab)",
               "default": 5.5,
               "minimum": 2.0,
-              "maximum": 24.0
+              "maximum": 24.0,
+              "x-solidcraft-section": "Variant options",
+              "x-solidcraft-visible-when": {
+                "field": "variant",
+                "in": [
+                  "cable",
+                  "mount-tab",
+                  "screw"
+                ]
+              },
+              "unit": "mm"
             },
             "tab_length": {
               "type": "number",
-              "title": "Mounting tab length (mm)",
+              "title": "Mounting tab length",
               "default": 18.0,
               "minimum": 10.0,
-              "maximum": 50.0
+              "maximum": 50.0,
+              "x-solidcraft-visible-when": {
+                "field": "variant",
+                "eq": "mount-tab"
+              },
+              "unit": "mm"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create End Cap",
+          "x-solidcraft-icon": "icons/end-cap.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -125,29 +200,42 @@
               "title": "Extrusion series",
               "default": "2020",
               "oneOf": [
-                { "const": "2020", "title": "2020 (20 mm)" },
-                { "const": "3030", "title": "3030 (30 mm)" },
-                { "const": "4040", "title": "4040 (40 mm)" }
-              ]
+                {
+                  "const": "2020",
+                  "title": "2020 (20 mm)"
+                },
+                {
+                  "const": "3030",
+                  "title": "3030 (30 mm)"
+                },
+                {
+                  "const": "4040",
+                  "title": "4040 (40 mm)"
+                }
+              ],
+              "x-solidcraft-section": "Dimensions"
             },
             "leg_length": {
               "type": "number",
-              "title": "Leg length (mm)",
+              "title": "Leg length",
               "default": 28.0,
               "minimum": 16.0,
-              "maximum": 80.0
+              "maximum": 80.0,
+              "unit": "mm"
             },
             "thickness": {
               "type": "number",
-              "title": "Wall thickness (mm)",
+              "title": "Wall thickness",
               "default": 4.0,
               "minimum": 2.5,
-              "maximum": 10.0
+              "maximum": 10.0,
+              "unit": "mm"
             },
             "gussets": {
               "type": "boolean",
               "title": "Side stiffening gussets",
-              "default": true
+              "default": true,
+              "x-solidcraft-section": "Features"
             },
             "slot_tabs": {
               "type": "boolean",
@@ -156,12 +244,16 @@
             },
             "hole_diameter": {
               "type": "number",
-              "title": "Bolt hole diameter (mm)",
+              "title": "Bolt hole diameter",
               "default": 5.5,
               "minimum": 3.0,
-              "maximum": 12.0
+              "maximum": 12.0,
+              "unit": "mm"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Corner Bracket",
+          "x-solidcraft-icon": "icons/corner-bracket.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -177,20 +269,42 @@
               "title": "Extrusion series",
               "default": "20",
               "oneOf": [
-                { "const": "20", "title": "20-series (6 mm slot)" },
-                { "const": "30", "title": "30-series (8 mm slot)" },
-                { "const": "40", "title": "40-series (8 mm slot)" }
-              ]
+                {
+                  "const": "20",
+                  "title": "20-series (6 mm slot)"
+                },
+                {
+                  "const": "30",
+                  "title": "30-series (8 mm slot)"
+                },
+                {
+                  "const": "40",
+                  "title": "40-series (8 mm slot)"
+                }
+              ],
+              "x-solidcraft-section": "Specification"
             },
             "thread": {
               "type": "string",
               "title": "Thread size",
               "default": "M4",
               "oneOf": [
-                { "const": "M3", "title": "M3" },
-                { "const": "M4", "title": "M4" },
-                { "const": "M5", "title": "M5" },
-                { "const": "M6", "title": "M6" }
+                {
+                  "const": "M3",
+                  "title": "M3"
+                },
+                {
+                  "const": "M4",
+                  "title": "M4"
+                },
+                {
+                  "const": "M5",
+                  "title": "M5"
+                },
+                {
+                  "const": "M6",
+                  "title": "M6"
+                }
               ]
             },
             "style": {
@@ -198,25 +312,37 @@
               "title": "Nut style",
               "default": "hex-nut",
               "oneOf": [
-                { "const": "hex-nut", "title": "Captive hex nut pocket" },
-                { "const": "heat-set", "title": "Heat-set threaded insert bore" }
+                {
+                  "const": "hex-nut",
+                  "title": "Captive hex nut pocket"
+                },
+                {
+                  "const": "heat-set",
+                  "title": "Heat-set threaded insert bore"
+                }
               ]
             },
             "length": {
               "type": "number",
-              "title": "Nut length (mm)",
+              "title": "Nut length",
               "default": 14.0,
               "minimum": 8.0,
-              "maximum": 40.0
+              "maximum": 40.0,
+              "x-solidcraft-section": "Dimensions",
+              "unit": "mm"
             },
             "clearance": {
               "type": "number",
-              "title": "Fit clearance (mm)",
+              "title": "Fit clearance",
               "default": 0.15,
               "minimum": 0.0,
-              "maximum": 0.6
+              "maximum": 0.6,
+              "unit": "mm"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create T-Nut",
+          "x-solidcraft-icon": "icons/t-nut.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -232,42 +358,65 @@
               "title": "Extrusion series",
               "default": "20",
               "oneOf": [
-                { "const": "20", "title": "20-series (6 mm slot)" },
-                { "const": "30", "title": "30-series (8 mm slot)" },
-                { "const": "40", "title": "40-series (8 mm slot)" }
-              ]
+                {
+                  "const": "20",
+                  "title": "20-series (6 mm slot)"
+                },
+                {
+                  "const": "30",
+                  "title": "30-series (8 mm slot)"
+                },
+                {
+                  "const": "40",
+                  "title": "40-series (8 mm slot)"
+                }
+              ],
+              "x-solidcraft-section": "Dimensions"
             },
             "cable_diameter": {
               "type": "number",
-              "title": "Cable bundle diameter (mm)",
+              "title": "Cable bundle diameter",
               "default": 6.0,
               "minimum": 2.5,
-              "maximum": 25.0
+              "maximum": 25.0,
+              "unit": "mm"
             },
             "style": {
               "type": "string",
               "title": "Clip style",
               "default": "open",
               "oneOf": [
-                { "const": "open", "title": "Open C-clip (snap-in)" },
-                { "const": "closed", "title": "Closed loop" }
-              ]
+                {
+                  "const": "open",
+                  "title": "Open C-clip (snap-in)"
+                },
+                {
+                  "const": "closed",
+                  "title": "Closed loop"
+                }
+              ],
+              "x-solidcraft-section": "Style"
             },
             "width": {
               "type": "number",
-              "title": "Clip width (mm)",
+              "title": "Clip width",
               "default": 10.0,
               "minimum": 5.0,
-              "maximum": 30.0
+              "maximum": 30.0,
+              "unit": "mm"
             },
             "wall": {
               "type": "number",
-              "title": "Wall thickness (mm)",
+              "title": "Wall thickness",
               "default": 2.0,
               "minimum": 1.2,
-              "maximum": 5.0
+              "maximum": 5.0,
+              "unit": "mm"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Cable Clip",
+          "x-solidcraft-icon": "icons/cable-clip.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -283,23 +432,55 @@
               "title": "Extrusion series",
               "default": "20",
               "oneOf": [
-                { "const": "20", "title": "20-series (6 mm slot)" },
-                { "const": "30", "title": "30-series (8 mm slot)" },
-                { "const": "40", "title": "40-series (8 mm slot)" }
-              ]
+                {
+                  "const": "20",
+                  "title": "20-series (6 mm slot)"
+                },
+                {
+                  "const": "30",
+                  "title": "30-series (8 mm slot)"
+                },
+                {
+                  "const": "40",
+                  "title": "40-series (8 mm slot)"
+                }
+              ],
+              "x-solidcraft-section": "Dimensions"
             },
-            "length": { "type": "number", "title": "Strip length (mm)", "default": 100.0, "minimum": 20.0, "maximum": 250.0 },
+            "length": {
+              "type": "number",
+              "title": "Strip length",
+              "default": 100.0,
+              "minimum": 20.0,
+              "maximum": 250.0,
+              "unit": "mm"
+            },
             "style": {
               "type": "string",
               "title": "Cover style",
               "default": "flush",
               "oneOf": [
-                { "const": "flush", "title": "Flush slot cover" },
-                { "const": "cable-arch", "title": "Cable channel arch" }
+                {
+                  "const": "flush",
+                  "title": "Flush slot cover"
+                },
+                {
+                  "const": "cable-arch",
+                  "title": "Cable channel arch"
+                }
               ]
             },
-            "clearance": { "type": "number", "title": "Snap fit clearance (mm)", "default": 0.15, "minimum": 0.0, "maximum": 0.5 }
-          }
+            "clearance": {
+              "type": "number",
+              "title": "Snap fit clearance",
+              "default": 0.15,
+              "minimum": 0.0,
+              "maximum": 0.5,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Slot Cover",
+          "x-solidcraft-icon": "icons/slot-cover.svg"
         }
       },
       {
@@ -315,26 +496,71 @@
               "title": "Extrusion series",
               "default": "20",
               "oneOf": [
-                { "const": "20", "title": "20-series (20 mm pitch)" },
-                { "const": "30", "title": "30-series (30 mm pitch)" },
-                { "const": "40", "title": "40-series (40 mm pitch)" }
-              ]
+                {
+                  "const": "20",
+                  "title": "20-series (20 mm pitch)"
+                },
+                {
+                  "const": "30",
+                  "title": "30-series (30 mm pitch)"
+                },
+                {
+                  "const": "40",
+                  "title": "40-series (40 mm pitch)"
+                }
+              ],
+              "x-solidcraft-section": "Geometry"
             },
             "shape": {
               "type": "string",
               "title": "Plate shape",
               "default": "t-plate",
               "oneOf": [
-                { "const": "t-plate", "title": "T-Plate" },
-                { "const": "l-plate", "title": "L-Plate" },
-                { "const": "straight", "title": "Straight 3-hole plate" }
+                {
+                  "const": "t-plate",
+                  "title": "T-Plate"
+                },
+                {
+                  "const": "l-plate",
+                  "title": "L-Plate"
+                },
+                {
+                  "const": "straight",
+                  "title": "Straight 3-hole plate"
+                }
               ]
             },
-            "thickness": { "type": "number", "title": "Thickness (mm)", "default": 5.0, "minimum": 3.0, "maximum": 10.0 },
-            "hole_diameter": { "type": "number", "title": "Hole diameter (mm, 0 = auto)", "default": 0.0, "minimum": 0.0, "maximum": 10.0 },
-            "slot_tabs": { "type": "boolean", "title": "Anti-rotation slot tab", "default": true },
-            "countersink": { "type": "boolean", "title": "Countersink holes", "default": false }
-          }
+            "thickness": {
+              "type": "number",
+              "title": "Thickness",
+              "default": 5.0,
+              "minimum": 3.0,
+              "maximum": 10.0,
+              "unit": "mm"
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Hole diameter (0 = auto)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 10.0,
+              "x-solidcraft-section": "Holes & tabs",
+              "unit": "mm"
+            },
+            "slot_tabs": {
+              "type": "boolean",
+              "title": "Anti-rotation slot tab",
+              "default": true
+            },
+            "countersink": {
+              "type": "boolean",
+              "title": "Countersink holes",
+              "default": false
+            }
+          },
+          "x-solidcraft-submit-label": "Create Joining Plate",
+          "x-solidcraft-icon": "icons/joining-plate.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -350,17 +576,63 @@
               "title": "Extrusion series",
               "default": "20",
               "oneOf": [
-                { "const": "20", "title": "20-series (6 mm slot)" },
-                { "const": "30", "title": "30-series (8 mm slot)" },
-                { "const": "40", "title": "40-series (8 mm slot)" }
-              ]
+                {
+                  "const": "20",
+                  "title": "20-series (6 mm slot)"
+                },
+                {
+                  "const": "30",
+                  "title": "30-series (8 mm slot)"
+                },
+                {
+                  "const": "40",
+                  "title": "40-series (8 mm slot)"
+                }
+              ],
+              "x-solidcraft-section": "Dimensions"
             },
-            "panel_thickness": { "type": "number", "title": "Panel sheet thickness (mm)", "default": 3.0, "minimum": 2.0, "maximum": 10.0 },
-            "clip_width": { "type": "number", "title": "Clip width (mm)", "default": 16.0, "minimum": 10.0, "maximum": 30.0 },
-            "overhang": { "type": "number", "title": "Panel retention overhang (mm)", "default": 10.0, "minimum": 6.0, "maximum": 20.0 },
-            "clearance": { "type": "number", "title": "Panel fit clearance (mm)", "default": 0.2, "minimum": 0.0, "maximum": 0.6 },
-            "screw_hole": { "type": "boolean", "title": "Panel lock screw hole", "default": false }
-          }
+            "panel_thickness": {
+              "type": "number",
+              "title": "Panel sheet thickness",
+              "default": 3.0,
+              "minimum": 2.0,
+              "maximum": 10.0,
+              "unit": "mm"
+            },
+            "clip_width": {
+              "type": "number",
+              "title": "Clip width",
+              "default": 16.0,
+              "minimum": 10.0,
+              "maximum": 30.0,
+              "unit": "mm"
+            },
+            "overhang": {
+              "type": "number",
+              "title": "Panel retention overhang",
+              "default": 10.0,
+              "minimum": 6.0,
+              "maximum": 20.0,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Panel fit clearance",
+              "default": 0.2,
+              "minimum": 0.0,
+              "maximum": 0.6,
+              "unit": "mm"
+            },
+            "screw_hole": {
+              "type": "boolean",
+              "title": "Panel lock screw hole",
+              "default": false,
+              "x-solidcraft-section": "Locking"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Panel Clip",
+          "x-solidcraft-icon": "icons/panel-clip.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       },
       {
@@ -376,36 +648,166 @@
               "title": "Extrusion series",
               "default": "20",
               "oneOf": [
-                { "const": "20", "title": "20-series (20 mm pitch)" },
-                { "const": "30", "title": "30-series (30 mm pitch)" },
-                { "const": "40", "title": "40-series (40 mm pitch)" }
-              ]
+                {
+                  "const": "20",
+                  "title": "20-series (20 mm pitch)"
+                },
+                {
+                  "const": "30",
+                  "title": "30-series (30 mm pitch)"
+                },
+                {
+                  "const": "40",
+                  "title": "40-series (40 mm pitch)"
+                }
+              ],
+              "x-solidcraft-section": "Plate & slot grid"
             },
-            "length": { "type": "number", "title": "Plate length along the slots (mm)", "default": 80.0, "minimum": 20.0, "maximum": 400.0 },
-            "width": { "type": "number", "title": "Plate width across the rows (mm)", "default": 40.0, "minimum": 15.0, "maximum": 400.0 },
-            "thickness": { "type": "number", "title": "Thickness (mm)", "default": 5.0, "minimum": 3.0, "maximum": 15.0 },
-            "rows": { "type": "integer", "title": "Extrusion slot rows spanned", "default": 2, "minimum": 1, "maximum": 6 },
-            "holes_per_row": { "type": "integer", "title": "Screw holes per row", "default": 2, "minimum": 1, "maximum": 10 },
-            "hole_pitch": { "type": "number", "title": "Hole pitch along the slot (mm)", "default": 40.0, "minimum": 5.0, "maximum": 400.0 },
-            "hole_diameter": { "type": "number", "title": "Screw hole diameter (mm, 0 = auto)", "default": 0.0, "minimum": 0.0, "maximum": 12.0 },
+            "length": {
+              "type": "number",
+              "title": "Plate length along the slots",
+              "default": 80.0,
+              "minimum": 20.0,
+              "maximum": 400.0,
+              "unit": "mm"
+            },
+            "width": {
+              "type": "number",
+              "title": "Plate width across the rows",
+              "default": 40.0,
+              "minimum": 15.0,
+              "maximum": 400.0,
+              "unit": "mm"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Thickness",
+              "default": 5.0,
+              "minimum": 3.0,
+              "maximum": 15.0,
+              "unit": "mm"
+            },
+            "rows": {
+              "type": "integer",
+              "title": "Extrusion slot rows spanned",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 6
+            },
+            "holes_per_row": {
+              "type": "integer",
+              "title": "Screw holes per row",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 10
+            },
+            "hole_pitch": {
+              "type": "number",
+              "title": "Hole pitch along the slot",
+              "default": 40.0,
+              "minimum": 5.0,
+              "maximum": 400.0,
+              "unit": "mm"
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Screw hole diameter (0 = auto)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 12.0,
+              "unit": "mm"
+            },
             "head": {
               "type": "string",
               "title": "Screw head recess",
               "default": "none",
               "oneOf": [
-                { "const": "none", "title": "None (plain hole)" },
-                { "const": "counterbore", "title": "Counterbore" },
-                { "const": "countersink", "title": "Countersink" }
-              ]
+                {
+                  "const": "none",
+                  "title": "None (plain hole)"
+                },
+                {
+                  "const": "counterbore",
+                  "title": "Counterbore"
+                },
+                {
+                  "const": "countersink",
+                  "title": "Countersink"
+                }
+              ],
+              "x-solidcraft-section": "Holes & alignment"
             },
-            "corner_radius": { "type": "number", "title": "Corner radius (mm, 0 = sharp)", "default": 0.0, "minimum": 0.0, "maximum": 50.0 },
-            "slot_tabs": { "type": "boolean", "title": "Slot alignment keys", "default": true },
-            "tab_width": { "type": "number", "title": "Slot key width (mm, 0 = auto)", "default": 0.0, "minimum": 0.0, "maximum": 12.0 },
-            "device_pattern": { "type": "boolean", "title": "Device hole pattern", "default": false },
-            "device_spacing_x": { "type": "number", "title": "Device hole spacing X (mm)", "default": 20.0, "minimum": 5.0, "maximum": 400.0 },
-            "device_spacing_y": { "type": "number", "title": "Device hole spacing Y (mm)", "default": 20.0, "minimum": 5.0, "maximum": 400.0 },
-            "device_hole_diameter": { "type": "number", "title": "Device hole diameter (mm)", "default": 3.4, "minimum": 2.0, "maximum": 12.0 }
-          }
+            "corner_radius": {
+              "type": "number",
+              "title": "Corner radius (0 = sharp)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 50.0,
+              "unit": "mm"
+            },
+            "slot_tabs": {
+              "type": "boolean",
+              "title": "Slot alignment keys",
+              "default": true
+            },
+            "tab_width": {
+              "type": "number",
+              "title": "Slot key width (0 = auto)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 12.0,
+              "x-solidcraft-visible-when": {
+                "field": "slot_tabs",
+                "eq": true
+              },
+              "unit": "mm"
+            },
+            "device_pattern": {
+              "type": "boolean",
+              "title": "Device hole pattern",
+              "default": false,
+              "x-solidcraft-section": "Device pattern"
+            },
+            "device_spacing_x": {
+              "type": "number",
+              "title": "Device hole spacing X",
+              "default": 20.0,
+              "minimum": 5.0,
+              "maximum": 400.0,
+              "x-solidcraft-visible-when": {
+                "field": "device_pattern",
+                "eq": true
+              },
+              "unit": "mm"
+            },
+            "device_spacing_y": {
+              "type": "number",
+              "title": "Device hole spacing Y",
+              "default": 20.0,
+              "minimum": 5.0,
+              "maximum": 400.0,
+              "x-solidcraft-visible-when": {
+                "field": "device_pattern",
+                "eq": true
+              },
+              "unit": "mm"
+            },
+            "device_hole_diameter": {
+              "type": "number",
+              "title": "Device hole diameter",
+              "default": 3.4,
+              "minimum": 2.0,
+              "maximum": 12.0,
+              "x-solidcraft-visible-when": {
+                "field": "device_pattern",
+                "eq": true
+              },
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Mount Plate",
+          "x-solidcraft-icon": "icons/mount-plate.svg",
+          "x-solidcraft-sections": "collapsible"
         }
       }
     ]

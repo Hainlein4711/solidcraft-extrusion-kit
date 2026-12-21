@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Cable Clip</title>
+  <path d="M20 44 L44 44 L44 52 L20 52 Z" fill="#b8c3cf" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22 44 L22 24 A10 10 0 1 1 42 24 L42 30" fill="none" stroke="#236ead" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

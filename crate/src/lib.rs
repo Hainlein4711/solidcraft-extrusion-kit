@@ -35,7 +35,7 @@ mod component {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
             let params: Value =
                 serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            match entry.as_str() {
+            let result = match entry.as_str() {
                 "end-cap" => run_end_cap(&params),
                 "corner-bracket" => run_corner_bracket(&params),
                 "t-nut" => run_t_nut(&params),
@@ -45,7 +45,11 @@ mod component {
                 "panel-clip" => run_panel_clip(&params),
                 "mount-plate" => run_mount_plate(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
+            };
+            if result.is_ok() {
+                let _ = commands::run("view.fit", "{}");
             }
+            result
         }
     }
 

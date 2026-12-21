@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Joining Plate</title>
+  <path d="M10 16 L54 16 L54 28 L38 28 L38 52 L26 52 L26 28 L10 28 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="18" cy="22" r="2.5" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="46" cy="22" r="2.5" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="42" r="2.5" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
