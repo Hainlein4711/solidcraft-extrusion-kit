@@ -1,0 +1,101 @@
+{
+  "entry": "frame-builder",
+  "description": "The 12 edges of a 400 mm cube (3D sketch) in 4040 T-slot with butt joints: 8 corners, 3 members each.",
+  "design": "cube-frame.sc",
+  "params": {
+    "lines": [
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "w1"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "w2"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "w3"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "w4"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "w5"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "w6"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "w7"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "w8"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "w9"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "w10"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "w11"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "w12"
+      }
+    ],
+    "profile": "4040",
+    "corner": "butt"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "members": 12,
+        "corner_joints": 8,
+        "corner_brackets": 24,
+        "total_length": 4640,
+        "cut_list": [
+          {
+            "profile": "4040 T-slot",
+            "length": 440,
+            "count": 2
+          },
+          {
+            "profile": "4040 T-slot",
+            "length": 400,
+            "count": 4
+          },
+          {
+            "profile": "4040 T-slot",
+            "length": 360,
+            "count": 6
+          }
+        ]
+      }
+    },
+    "model": {
+      "body_count": 12
+    }
+  }
+}

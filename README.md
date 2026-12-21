@@ -2,7 +2,7 @@
 
 ![Extrusion Kit overview](images/workshop-card.png)
 
-Parametric aluminum extrusion hardware for [SolidCraft](https://solidcraft.io/): `2020`, `2040`, `2060`, `3030`, `3060`, and `4040` T-slot & V-slot end caps (standard, foot, cable pass-through, mounting tab, screw-mount), 90° gusseted corner brackets, joining plates, mount plates, printable T-nuts, snap-in slot covers, twist-in cable clips, and enclosure panel clips.
+Draw your frame as sketch lines and get the aluminium extrusion members and a cut list in one step, then print the parts that hold it together. Parametric aluminum extrusion hardware for [SolidCraft](https://solidcraft.io/): extrusion frames with a cut list, `2020`, `2040`, `2060`, `3030`, `3060`, and `4040` T-slot & V-slot end caps (standard, foot, cable pass-through, mounting tab, screw-mount), 90° gusseted corner brackets, joining plates, mount plates, printable T-nuts, snap-in slot covers, twist-in cable clips, and enclosure panel clips.
 
 **Requires SolidCraft 0.68.0 or newer.** If the install fails, update SolidCraft first.
 
@@ -18,16 +18,27 @@ The plugin requests no folder access, no command groups, and no network permissi
 
 ## Tools
 
-| Tool | Description |
-|---|---|
-| `extrusion-kit.end-cap` | End caps for `2020`, `2040`, `2060`, `4040`, `3030`, `3060` (T-Slot & V-Slot) in 5 variants: `standard`, `foot`, `cable`, `mount-tab`, `screw`. |
-| `extrusion-kit.corner-bracket` | 90° corner bracket with triangular side gussets, anti-rotation slot tabs, and bolt holes for `2020`, `3030`, `4040`. |
-| `extrusion-kit.joining-plate` | Flat `straight`, `l-plate`, or `t-plate` joining plate on 20/30/40 mm pitch with optional slot tab and countersinks. |
-| `extrusion-kit.mount-plate` | Rectangular adapter plate that screws onto 1–6 slot rows of a 20/30/40 series, with optional counterbores or countersinks, rounded corners, slot keys, and a centred device hole pattern. |
-| `extrusion-kit.t-nut` | Printable drop-in T-slot nut (`M3`–`M6`, captive hex nut pocket or heat-set insert bore) for 20/30/40 series. |
-| `extrusion-kit.slot-cover` | Snap-in T-slot/V-slot strip cover (`flush` or `cable-arch`) for 20/30/40 series. |
-| `extrusion-kit.cable-clip` | Twist-in slot cable clip (`open` C-clip or `closed` loop) for 20/30/40 series. |
-| `extrusion-kit.panel-clip` | Twist-in enclosure panel retainer clip for 2–10 mm acrylic/polycarbonate sheets. |
+| Tool | In the Extrusion Kit drop-down | Description |
+|---|---|---|
+| `extrusion-kit.frame-builder` | **Extrusion Frame** | Lays `2020`, `2040`, `3030` or `4040` T-slot or V-slot members along picked sketch lines, with butt or mitre corners, and replies with a cut list and the number of corner brackets. |
+| `extrusion-kit.end-cap` | **Aluminum Extrusion End Cap** | End caps for `2020`, `2040`, `2060`, `4040`, `3030`, `3060` (T-Slot & V-Slot) in 5 variants: `standard`, `foot`, `cable`, `mount-tab`, `screw`. |
+| `extrusion-kit.corner-bracket` | **90° Extrusion Corner Bracket** | 90° corner bracket with triangular side gussets, anti-rotation slot tabs, and bolt holes for `2020`, `3030`, `4040`. |
+| `extrusion-kit.joining-plate` | **Extrusion Joining Plate** | Flat `straight`, `l-plate`, or `t-plate` joining plate on 20/30/40 mm pitch with optional slot tab and countersinks. |
+| `extrusion-kit.mount-plate` | **Extrusion Mount Plate** | Rectangular adapter plate that screws onto 1–6 slot rows of a 20/30/40 series, with optional counterbores or countersinks, rounded corners, slot keys, and a centred device hole pattern. |
+| `extrusion-kit.t-nut` | **Printable T-Slot Nut** | Printable drop-in T-slot nut (`M3`–`M6`, captive hex nut pocket or heat-set insert bore) for 20/30/40 series. |
+| `extrusion-kit.slot-cover` | **Snap-In Extrusion Slot Cover** | Snap-in T-slot/V-slot strip cover (`flush` or `cable-arch`) for 20/30/40 series. |
+| `extrusion-kit.cable-clip` | **Twist-In Extrusion Cable Clip** | Twist-in slot cable clip (`open` C-clip or `closed` loop) for 20/30/40 series. |
+| `extrusion-kit.panel-clip` | **Twist-In Enclosure Panel Clip** | Twist-in enclosure panel retainer clip for 2–10 mm acrylic/polycarbonate sheets. |
+
+### Extrusion frame
+
+1. Draw the frame as straight lines in a sketch: a 2D sketch for a flat frame, a 3D sketch for a box or a cube. Put each line where the centre of the extrusion goes.
+2. Open **Extrusion Frame**, pick the lines (all from one sketch), and choose the profile, the slot type and the corner joints: **Butt joint (square cuts)**, where the longer member runs through and the other stops at its face, or **Mitre (45° cuts)**.
+3. **Create Frame** draws the extrusion section in a sketch of its own (`2020 T-slot section #…`, beside the frame) and lays the members with SolidCraft's own Frame Member. The members follow the sketch when you change it; run the tool again only to change the profile.
+
+The reply lists one row per cut length — profile, length rounded to 0.5 mm, how many — the total length, and `corner_brackets`: one **90° Extrusion Corner Bracket** per pair of members meeting at an angle (`corner_joints` counts the points where members meet; members ending in line are counted as `inline_joints`, for a joining plate). **Cut allowance per member** adds a saw cut to every listed length; the model keeps the exact length. Mitred lengths are long-point (outside) lengths. Members along X, Y or Z are measured exactly; a slanted member is listed at its mean length, so check its angled ends.
+
+The section is simplified for design and cut lists — outline, a slot in every face of every 20/30/40 mm cell, cavity and centre bore — with the slot sizes the T-nuts and end caps use (slot 6 for `2020`/`2040`, slot 8 for `3030`/`4040`, one slot per face on `4040`). It is not a vendor-exact section. Where three or more members end at one point (a cube corner) or a member ends on another's side, SolidCraft fits that end to the other members' outline, so in the model it reaches into their slots; the cut list gives the square saw cut at their face.
 
 ### Mount plate parameters
 
@@ -42,6 +53,12 @@ The plugin requests no folder access, no command groups, and no network permissi
 Every hole and its head recess keeps at least 2 mm of material to the plate edge, the rounded corners, the other holes and the slot keys; a layout that does not fit is refused with the field to change.
 
 The plate prints flat on Z = 0 with the slot keys up: that face sits against the extrusion, and the screw heads go on the Z = 0 face.
+
+### Preview (`v0.4.0`)
+
+| Extrusion frame (4040 cube) |
+|---|
+| ![Extrusion frame](images/frame-builder.png) |
 
 ### Preview (`v0.3.0`)
 

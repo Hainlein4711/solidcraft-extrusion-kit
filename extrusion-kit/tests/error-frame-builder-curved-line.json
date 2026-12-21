@@ -1,0 +1,23 @@
+{
+  "entry": "frame-builder",
+  "description": "An arc among the picked lines is refused.",
+  "design": "rect-frame.sc",
+  "params": {
+    "lines": [
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l1"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "a1"
+      }
+    ]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "curved"
+  }
+}

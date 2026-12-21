@@ -1,0 +1,11 @@
+[
+  {"command": "sketch.create", "params": {"plane": "XY", "name": "Cube"}},
+  {"command": "sketch.options", "params": {"sketch_3d": true}},
+  {"command": "sketch.line3d", "params": {"points": [[0, 0, 0], [400, 0, 0], [400, 400, 0], [0, 400, 0], [0, 0, 0]]}},
+  {"command": "sketch.line3d", "params": {"points": [[0, 0, 400], [400, 0, 400], [400, 400, 400], [0, 400, 400], [0, 0, 400]]}},
+  {"command": "sketch.line3d", "params": {"points": [[0, 0, 0], [0, 0, 400]]}},
+  {"command": "sketch.line3d", "params": {"points": [[400, 0, 0], [400, 0, 400]]}},
+  {"command": "sketch.line3d", "params": {"points": [[400, 400, 0], [400, 400, 400]]}},
+  {"command": "sketch.line3d", "params": {"points": [[0, 400, 0], [0, 400, 400]]}},
+  {"command": "sketch.finish", "params": {}}
+]

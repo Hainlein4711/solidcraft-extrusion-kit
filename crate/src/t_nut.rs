@@ -1,6 +1,8 @@
 use serde_json::{Value, json};
 
-use crate::common::{PlanError, Step, box_step, choice, cylinder_step, field, number, round};
+use crate::common::{
+    PlanError, Step, box_step, choice, cylinder_step, field, number, round, slot_dims,
+};
 
 const OVERRUN: f64 = 1.0;
 pub const BODY: &str = "T-slot nut";
@@ -31,12 +33,19 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     let length = number(params, "length", 14.0, (8.0, 40.0))?;
     let clearance = number(params, "clearance", 0.15, (0.0, 0.6))?;
 
-    let (base_w, base_h, neck_w, neck_h) = match series.as_str() {
-        "20" => (10.5 - clearance, 3.2, 5.8 - clearance, 1.5),
-        "30" => (15.5 - clearance, 4.2, 7.8 - clearance, 2.2),
-        "40" => (19.0 - clearance, 5.0, 7.8 - clearance, 3.2),
+    let slot = match series.as_str() {
+        "20" => slot_dims(20),
+        "30" => slot_dims(30),
+        "40" => slot_dims(40),
         _ => return Err(field("series", "unknown series")),
     };
+    // The neck passes the slot opening with 0.4 mm to spare, the base fills the space under the lip.
+    let (base_w, base_h, neck_w, neck_h) = (
+        slot.nut_width - clearance,
+        slot.nut_height,
+        slot.opening - 0.4 - clearance,
+        slot.lip,
+    );
 
     let (bore_d, nut_af, nut_h, insert_d) = match thread.as_str() {
         "M3" => (3.4, 5.5, 2.4, 4.0),
@@ -50,7 +59,11 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
         return Err(field("thread", "insert too large for this series"));
     }
 
-    let actual_bore = if style == "heat-set" { insert_d } else { bore_d };
+    let actual_bore = if style == "heat-set" {
+        insert_d
+    } else {
+        bore_d
+    };
     Ok(Request {
         series,
         thread,

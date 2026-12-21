@@ -1,0 +1,11 @@
+{
+  "entry": "frame-builder",
+  "description": "Nothing picked.",
+  "design": "rect-frame.sc",
+  "params": {
+    "lines": []
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

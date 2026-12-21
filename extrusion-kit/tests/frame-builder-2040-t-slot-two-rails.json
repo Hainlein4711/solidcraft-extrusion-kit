@@ -1,0 +1,35 @@
+{
+  "entry": "frame-builder",
+  "description": "Two open rails in 2040 T-slot (no corner between them), cut list off.",
+  "design": "rect-frame.sc",
+  "params": {
+    "lines": [
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l1"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l3"
+      }
+    ],
+    "profile": "2040",
+    "slot_type": "t-slot",
+    "cut_list": false
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "members": 2,
+        "profile": "2040",
+        "corner_joints": 0,
+        "corner_brackets": 0
+      }
+    },
+    "model": {
+      "body_count": 2
+    }
+  }
+}

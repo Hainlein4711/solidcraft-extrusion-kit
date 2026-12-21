@@ -2,7 +2,7 @@ use serde_json::{Value, json};
 
 use crate::common::{
     PlanError, Step, boolean, box_step, choice, counterbore_step, cylinder_step, field, number,
-    round,
+    round, slot_dims,
 };
 
 pub const PROFILES: &[&str] = &["2020", "2040", "2060", "4040", "3030", "3060"];
@@ -23,12 +23,48 @@ pub struct ProfileSpec {
 
 pub fn profile_spec(name: &str) -> Result<ProfileSpec, PlanError> {
     match name {
-        "2020" => Ok(ProfileSpec { pitch: 20.0, nx: 1, ny: 1, bore: 4.2, slot_w: 6.2 }),
-        "2040" => Ok(ProfileSpec { pitch: 20.0, nx: 1, ny: 2, bore: 4.2, slot_w: 6.2 }),
-        "2060" => Ok(ProfileSpec { pitch: 20.0, nx: 1, ny: 3, bore: 4.2, slot_w: 6.2 }),
-        "4040" => Ok(ProfileSpec { pitch: 20.0, nx: 2, ny: 2, bore: 4.2, slot_w: 6.2 }),
-        "3030" => Ok(ProfileSpec { pitch: 30.0, nx: 1, ny: 1, bore: 6.8, slot_w: 8.2 }),
-        "3060" => Ok(ProfileSpec { pitch: 30.0, nx: 1, ny: 2, bore: 6.8, slot_w: 8.2 }),
+        "2020" => Ok(ProfileSpec {
+            pitch: 20.0,
+            nx: 1,
+            ny: 1,
+            bore: 4.2,
+            slot_w: slot_dims(20).opening,
+        }),
+        "2040" => Ok(ProfileSpec {
+            pitch: 20.0,
+            nx: 1,
+            ny: 2,
+            bore: 4.2,
+            slot_w: slot_dims(20).opening,
+        }),
+        "2060" => Ok(ProfileSpec {
+            pitch: 20.0,
+            nx: 1,
+            ny: 3,
+            bore: 4.2,
+            slot_w: slot_dims(20).opening,
+        }),
+        "4040" => Ok(ProfileSpec {
+            pitch: 20.0,
+            nx: 2,
+            ny: 2,
+            bore: 4.2,
+            slot_w: slot_dims(20).opening,
+        }),
+        "3030" => Ok(ProfileSpec {
+            pitch: 30.0,
+            nx: 1,
+            ny: 1,
+            bore: 6.8,
+            slot_w: slot_dims(30).opening,
+        }),
+        "3060" => Ok(ProfileSpec {
+            pitch: 30.0,
+            nx: 1,
+            ny: 2,
+            bore: 6.8,
+            slot_w: slot_dims(30).opening,
+        }),
         _ => Err(field("profile", "unknown extrusion profile")),
     }
 }
@@ -95,7 +131,13 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
     let mut out = Vec::new();
 
     // Base cap plate on Z = 0 .. t
-    out.push(box_step(true, Some(BODY), [origin_x, 0.0, 0.0], [w, d, t], None));
+    out.push(box_step(
+        true,
+        Some(BODY),
+        [origin_x, 0.0, 0.0],
+        [w, d, t],
+        None,
+    ));
 
     // Chamfer the 4 bottom edges slightly for clean look & elephant-foot relief
     let ch = 0.8_f64.min(t * 0.35);
@@ -121,7 +163,11 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
         out.push(box_step(
             false,
             None,
-            [round(origin_x + (w - pad) / 2.0), round((d - pad) / 2.0), -OVERRUN],
+            [
+                round(origin_x + (w - pad) / 2.0),
+                round((d - pad) / 2.0),
+                -OVERRUN,
+            ],
             [pad, pad, 1.6 + OVERRUN],
             Some("cut"),
         ));
@@ -246,7 +292,8 @@ mod tests {
 
     #[test]
     fn screw_counterbore_keeps_its_shape() {
-        let r = request(&json!({"profile": "2020", "variant": "screw", "slot_nubs": false})).unwrap();
+        let r =
+            request(&json!({"profile": "2020", "variant": "screw", "slot_nubs": false})).unwrap();
         let s = steps(&r, 0.0);
         let last = s.last().unwrap();
         assert_eq!(

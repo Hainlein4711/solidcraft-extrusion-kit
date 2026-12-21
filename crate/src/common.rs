@@ -2,10 +2,7 @@ use serde_json::{Value, json};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum PlanError {
-    Field {
-        field: &'static str,
-        reason: String,
-    },
+    Field { field: &'static str, reason: String },
 }
 
 pub fn field(field: &'static str, reason: impl Into<String>) -> PlanError {
@@ -144,6 +141,44 @@ pub fn cylinder_step(
     }
 }
 
+/// Nominal slot sizes of a series (20, 30 or 40 mm pitch), shared by the T-nut, the end cap and
+/// the frame sections: the slot opening, the lip it passes, and the T-nut that sits under the lip.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct SlotDims {
+    /// Width of the slot opening in the face (mm): 6.2 for slot 6, 8.2 for slot 8.
+    pub opening: f64,
+    /// Thickness of the lip either side of the opening (mm).
+    pub lip: f64,
+    /// Width of a T-nut that fits under the lip (mm, nominal, before fit clearance).
+    pub nut_width: f64,
+    /// Height of that T-nut's wide base (mm).
+    pub nut_height: f64,
+}
+
+/// The nominal slot of a series by its pitch in mm: slot 6 for 20, slot 8 for 30 and 40.
+pub fn slot_dims(pitch: u32) -> SlotDims {
+    match pitch {
+        30 => SlotDims {
+            opening: 8.2,
+            lip: 2.2,
+            nut_width: 15.5,
+            nut_height: 4.2,
+        },
+        40 => SlotDims {
+            opening: 8.2,
+            lip: 3.2,
+            nut_width: 19.0,
+            nut_height: 5.0,
+        },
+        _ => SlotDims {
+            opening: 6.2,
+            lip: 1.5,
+            nut_width: 10.5,
+            nut_height: 3.2,
+        },
+    }
+}
+
 /// The extrusion series offered by the series-based entries, by pitch in mm.
 pub const SERIES: &[&str] = &["20", "30", "40"];
 
@@ -191,7 +226,11 @@ pub fn slot_tab_step(centre: [f64; 2], z: f64, length: f64, width: f64) -> Step 
     box_step(
         false,
         None,
-        [round(centre[0] - length / 2.0), round(centre[1] - width / 2.0), z],
+        [
+            round(centre[0] - length / 2.0),
+            round(centre[1] - width / 2.0),
+            z,
+        ],
         [length, width, TAB_HEIGHT],
         Some("join"),
     )

@@ -1,0 +1,59 @@
+{
+  "entry": "frame-builder",
+  "description": "The rectangle in 3030 V-slot with mitred corners and 2 mm cut allowance: long-point lengths 530 and 330 mm, plus 2 mm each.",
+  "design": "rect-frame.sc",
+  "params": {
+    "lines": [
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l1"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l2"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l3"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l4"
+      }
+    ],
+    "profile": "3030",
+    "slot_type": "v-slot",
+    "corner": "mitre",
+    "cut_allowance": 2
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "members": 4,
+        "slot_type": "v-slot",
+        "corner": "mitre",
+        "cut_allowance": 2,
+        "total_length": 1728,
+        "cut_list": [
+          {
+            "profile": "3030 V-slot",
+            "length": 532,
+            "count": 2
+          },
+          {
+            "profile": "3030 V-slot",
+            "length": 332,
+            "count": 2
+          }
+        ]
+      }
+    },
+    "model": {
+      "body_count": 4
+    }
+  }
+}

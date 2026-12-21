@@ -4,6 +4,7 @@ mod cable_clip;
 mod common;
 mod corner_bracket;
 mod end_cap;
+mod frame_builder;
 mod joining_plate;
 mod mount_plate;
 mod panel_clip;
@@ -23,6 +24,7 @@ mod component {
     use crate::common::{self, PlanError, Step};
     use crate::corner_bracket;
     use crate::end_cap;
+    use crate::frame_builder;
     use crate::joining_plate;
     use crate::mount_plate;
     use crate::panel_clip;
@@ -44,6 +46,7 @@ mod component {
                 "joining-plate" => run_joining_plate(&params),
                 "panel-clip" => run_panel_clip(&params),
                 "mount-plate" => run_mount_plate(&params),
+                "frame-builder" => run_frame_builder(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             };
             if result.is_ok() {
@@ -66,7 +69,9 @@ mod component {
                 }
             }
             if step.uses_sketch {
-                if call.get("sketch").is_some_and(Value::is_null) || step.command.starts_with("sketch.") {
+                if call.get("sketch").is_some_and(Value::is_null)
+                    || step.command.starts_with("sketch.")
+                {
                     call["sketch"] = sketch.clone();
                 }
                 if step.command == "solid.extrude" {
@@ -138,6 +143,115 @@ mod component {
         let origin = common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?);
         let body = run_steps(&mount_plate::steps(&r, origin), mount_plate::BODY)?;
         Ok(mount_plate::reply(&r, &body).to_string())
+    }
+
+    fn run(command: &str, params: &Value) -> Result<Value, PluginError> {
+        parse(&commands::run(command, &params.to_string())?)
+    }
+
+    fn run_frame_builder(params: &Value) -> Result<String, PluginError> {
+        let r = frame_builder::request(params).map_err(from_plan)?;
+        let frame_sketch = r
+            .picks
+            .first()
+            .map(|p| p.sketch.clone())
+            .unwrap_or(Value::Null);
+        let inspect = run("sketch.inspect", &json!({ "sketch": frame_sketch }))?;
+        let lines = frame_builder::lines(&inspect, &r.picks).map_err(from_plan)?;
+
+        // The section, drawn beside the frame in a sketch of its own.
+        let origin = frame_builder::section_origin(&lines, &r.section);
+        let created = run(
+            "sketch.create",
+            &json!({"plane": {"origin": origin, "x_dir": [1.0, 0.0, 0.0], "y_dir": [0.0, 1.0, 0.0]}}),
+        )?;
+        let section = created.get("sketch").cloned().unwrap_or(Value::Null);
+        let outline = frame_builder::outline(&r.section, r.v_slot);
+        run(
+            "sketch.line",
+            &json!({"sketch": section, "points": outline, "closed": true}),
+        )?;
+        for c in frame_builder::bores(&r.section) {
+            run(
+                "sketch.circle.center",
+                &json!({"sketch": section, "center": c, "radius": common::round(r.section.bore / 2.0)}),
+            )?;
+        }
+        run("sketch.finish", &json!({}))?;
+        let section_name = format!("{} section #{}", r.body_name(), section);
+        run(
+            "timeline.rename",
+            &json!({"feature": section, "name": section_name}),
+        )?;
+
+        let member = run("frame.member", &frame_builder::member_params(&r, &section))?;
+        let bodies: Vec<String> = member
+            .get("created_bodies")
+            .and_then(Value::as_array)
+            .map(|a| {
+                a.iter()
+                    .filter_map(Value::as_str)
+                    .map(str::to_string)
+                    .collect()
+            })
+            .unwrap_or_default();
+        let feature = member.get("feature").cloned().unwrap_or(Value::Null);
+
+        let measure = run("inspect.measure", &json!({}))?;
+        let measured = measure
+            .get("bodies")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        let area = frame_builder::area(&r.section, r.v_slot);
+        // Members are made in line order; where the host splits a member (crossing lines) the
+        // bodies no longer match the lines one to one, and each is measured by its volume.
+        let one_to_one = bodies.len() == lines.len();
+        let mut lengths = Vec::new();
+        let mut from_volume = false;
+        for (i, name) in bodies.iter().enumerate() {
+            let Some(body) = measured
+                .iter()
+                .find(|b| b.get("name").and_then(Value::as_str) == Some(name.as_str()))
+            else {
+                continue;
+            };
+            let found = match lines.get(i).filter(|_| one_to_one) {
+                Some(line) => {
+                    let others: Vec<Value> = bodies
+                        .iter()
+                        .filter(|n| *n != name)
+                        .filter_map(|n| {
+                            measured
+                                .iter()
+                                .find(|b| b.get("name").and_then(Value::as_str) == Some(n.as_str()))
+                                .cloned()
+                        })
+                        .collect();
+                    frame_builder::member_length(line, body, area, &others)
+                }
+                None => body
+                    .get("volume_mm3")
+                    .and_then(Value::as_f64)
+                    .filter(|v| v.is_finite() && *v > 0.0 && area > 0.0)
+                    .map(|v| (v / area, true)),
+            };
+            if let Some((length, volume)) = found {
+                lengths.push(length);
+                from_volume |= volume;
+            }
+        }
+        let joints = frame_builder::joints(&lines);
+        Ok(frame_builder::reply(
+            &r,
+            &feature,
+            &bodies,
+            &section_name,
+            &lengths,
+            from_volume,
+            joints,
+        )
+        .to_string())
     }
 
     fn created(reply: &str, fallback: &str) -> String {
