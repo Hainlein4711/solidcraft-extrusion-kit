@@ -4,6 +4,8 @@
 
 Parametric aluminum extrusion hardware for [SolidCraft](https://solidcraft.io/): `2020`, `2040`, `2060`, `3030`, `3060`, and `4040` T-slot & V-slot end caps (standard, foot, cable pass-through, mounting tab, screw-mount), 90° gusseted corner brackets, joining plates, mount plates, printable T-nuts, snap-in slot covers, twist-in cable clips, and enclosure panel clips.
 
+**Requires SolidCraft 0.57.0 or newer.** If the install fails, update SolidCraft first.
+
 ## Install
 
 1. **SolidCraft Workshop:** Open Extrusion Kit on [SolidCraft Workshop](https://workshop.solidcraft.io) and click **Open in SolidCraft**.
@@ -55,7 +57,7 @@ The plate prints flat on Z = 0 with the slot keys up: that face sits against the
 
 ## Feedback
 
-Found a bug or missing an extrusion profile? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/extrusion-kit) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-extrusion-kit/issues).
+Found a bug or missing an extrusion profile? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/extrusion-kit) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-extrusion-kit/issues). Every comment is read and answered.
 
 ## Build & Test
 

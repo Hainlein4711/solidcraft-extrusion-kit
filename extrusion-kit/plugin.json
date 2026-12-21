@@ -1,7 +1,7 @@
 {
   "id": "extrusion-kit",
   "name": "Extrusion Kit",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "min_host_version": "0.57.0",
   "description": "Parametric 2020/2040/2060/3030/3060/4040 aluminum extrusion parts: end caps, 90° corner brackets, T-nuts, cable clips, slot covers, joining plates, mount plates, and panel retainer clips.",
   "capabilities": ["commands@0.2"],
