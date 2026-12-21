@@ -55,6 +55,13 @@ The plate prints flat on Z = 0 with the slot keys up: that face sits against the
 |---|---|---|
 | ![Slot cover](images/slot-cover.png) | ![Joining plate](images/joining-plate.png) | ![Panel clip](images/panel-clip.png) |
 
+## Works well with
+
+- **[Brackets](https://workshop.solidcraft.io/plugin/hainlein/brackets)** — Combine extrusion hardware with gusseted L-brackets, corner braces, and desk clamps.
+- **[Enclosures](https://workshop.solidcraft.io/plugin/hainlein/enclosures)** — Attach DIN-rail or flanged electronics boxes directly to your aluminum frame.
+- **[FDM Mounts & Hardware](https://workshop.solidcraft.io/plugin/hainlein/fdm-mounts)** — Add zip-tie anchors, magnet pockets, and panel cutouts to frame accessories.
+- **[FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit)** — Prepare parts for printing with heat-set inserts, nut slots, and print orientation checks.
+
 ## Feedback
 
 Found a bug or missing an extrusion profile? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/extrusion-kit) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-extrusion-kit/issues). Every comment is read and answered.
