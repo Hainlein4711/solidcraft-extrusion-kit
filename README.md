@@ -54,6 +54,10 @@ Every hole and its head recess keeps at least 2 mm of material to the plate edge
 
 The plate prints flat on Z = 0 with the slot keys up: that face sits against the extrusion, and the screw heads go on the Z = 0 face.
 
+## In SolidCraft
+
+![Extrusion Kit in SolidCraft](images/in-app.png)
+
 ### Preview (`v0.4.0`)
 
 | Extrusion frame (4040 cube) |
