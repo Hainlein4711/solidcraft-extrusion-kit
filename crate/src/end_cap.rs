@@ -45,11 +45,11 @@ pub fn profile_spec(name: &str) -> Result<ProfileSpec, PlanError> {
             slot_w: slot_dims(20).opening,
         }),
         "4040" => Ok(ProfileSpec {
-            pitch: 20.0,
-            nx: 2,
-            ny: 2,
-            bore: 4.2,
-            slot_w: slot_dims(20).opening,
+            pitch: 40.0,
+            nx: 1,
+            ny: 1,
+            bore: 8.5,
+            slot_w: slot_dims(40).opening,
         }),
         "3030" => Ok(ProfileSpec {
             pitch: 30.0,
@@ -300,5 +300,16 @@ mod tests {
             last.params,
             json!({"base": [10.0, 10.0, -1.0], "diameter": 9.1, "height": 3.4, "operation": "cut"})
         );
+    }
+
+    #[test]
+    fn profile_4040_matches_frame_builder() {
+        let spec = profile_spec("4040").unwrap();
+        let sec = crate::frame_builder::section("4040").unwrap();
+        assert_eq!(spec.pitch, sec.pitch);
+        assert_eq!(spec.nx, sec.nx);
+        assert_eq!(spec.ny, sec.ny);
+        assert_eq!(spec.bore, sec.bore);
+        assert_eq!(spec.slot_w, sec.slot.opening);
     }
 }

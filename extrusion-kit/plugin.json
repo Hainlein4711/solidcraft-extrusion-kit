@@ -1,7 +1,7 @@
 {
   "id": "extrusion-kit",
   "name": "Extrusion Kit",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "min_host_version": "0.68.0",
   "description": "Parametric 2020–4040 aluminum extrusion frames and parts: frames with a cut list from sketch lines, end caps, 90° corner brackets, T-nuts, cable clips, slot covers, joining, mount plates and panel clips.",
   "capabilities": [
