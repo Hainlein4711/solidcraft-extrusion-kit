@@ -1,7 +1,7 @@
 {
   "id": "extrusion-kit",
   "name": "Extrusion Kit",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "min_host_version": "0.68.0",
   "description": "Parametric 2020–4040 aluminum extrusion frames and parts: frames with a cut list from sketch lines, end caps, 90° corner brackets, T-nuts, cable clips, slot covers, joining, mount plates and panel clips.",
   "capabilities": [
@@ -61,6 +61,7 @@
             "profile": {
               "type": "string",
               "title": "Profile size",
+              "description": "Outer size of the extrusion the cap closes.",
               "default": "2020",
               "oneOf": [
                 {
@@ -100,6 +101,7 @@
             "slot_type": {
               "type": "string",
               "title": "Slot type",
+              "description": "V-slots have sloped edges for wheels, T-slots have straight ones.",
               "default": "t-slot",
               "oneOf": [
                 {
@@ -118,6 +120,7 @@
             "variant": {
               "type": "string",
               "title": "Cap variant",
+              "description": "A plain cap, or one with a recess for a rubber foot, a cable hole, a tab to screw down, or a screw into the centre hole.",
               "default": "standard",
               "oneOf": [
                 {
@@ -145,6 +148,7 @@
             "cap_thickness": {
               "type": "number",
               "title": "Cap thickness",
+              "description": "Thickness of the plate on the end. The recess for a rubber foot needs at least 4.5 mm.",
               "default": 4.0,
               "minimum": 2.0,
               "maximum": 25.0,
@@ -154,6 +158,7 @@
             "peg_depth": {
               "type": "number",
               "title": "Center peg depth",
+              "description": "How far the pegs reach into the centre holes of the extrusion. 0 leaves out the pegs and the slot nubs.",
               "default": 8.0,
               "minimum": 0.0,
               "maximum": 25.0,
@@ -162,6 +167,7 @@
             "clearance": {
               "type": "number",
               "title": "Press-fit clearance",
+              "description": "Gap between the pegs and the extrusion. Reduce it if the cap falls out, increase it if it does not go in.",
               "default": 0.15,
               "minimum": 0.0,
               "maximum": 0.8,
@@ -171,11 +177,13 @@
             "slot_nubs": {
               "type": "boolean",
               "title": "Anti-rotation slot nubs",
+              "description": "Small keys that reach into the slots and stop the cap from turning. Need a peg depth of at least 3 mm.",
               "default": true
             },
             "hole_diameter": {
               "type": "number",
               "title": "Hole diameter (screw/cable/tab)",
+              "description": "Hole for the cable, or for the screw in the tab or in the centre.",
               "default": 5.5,
               "minimum": 2.0,
               "maximum": 24.0,
@@ -193,6 +201,7 @@
             "tab_length": {
               "type": "number",
               "title": "Mounting tab length",
+              "description": "How far the tab sticks out beside the extrusion.",
               "default": 18.0,
               "minimum": 10.0,
               "maximum": 50.0,
@@ -219,6 +228,7 @@
             "series": {
               "type": "string",
               "title": "Extrusion series",
+              "description": "Size of your extrusion. The bracket is as wide as one side of it.",
               "default": "2020",
               "oneOf": [
                 {
@@ -240,6 +250,7 @@
             "leg_length": {
               "type": "number",
               "title": "Leg length",
+              "description": "Length of both legs, measured from the outer corner.",
               "default": 28.0,
               "minimum": 16.0,
               "maximum": 80.0,
@@ -248,6 +259,7 @@
             "thickness": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of both legs.",
               "default": 4.0,
               "minimum": 2.5,
               "maximum": 10.0,
@@ -256,17 +268,20 @@
             "gussets": {
               "type": "boolean",
               "title": "Side stiffening gussets",
+              "description": "Triangular ribs at both edges that stop the corner from bending.",
               "default": true,
               "x-solidcraft-section": "Features"
             },
             "slot_tabs": {
               "type": "boolean",
               "title": "Anti-rotation slot tabs",
+              "description": "Ridges on the outside that sit in the slots and stop the bracket from turning.",
               "default": true
             },
             "hole_diameter": {
               "type": "number",
               "title": "Bolt hole diameter",
+              "description": "Clearance hole for the bolt into the T-nut, one in each leg.",
               "default": 5.5,
               "minimum": 3.0,
               "maximum": 12.0,
@@ -289,6 +304,7 @@
             "series": {
               "type": "string",
               "title": "Extrusion series",
+              "description": "Size of your extrusion. It sets the width of the slot and the parts that go into it.",
               "default": "20",
               "oneOf": [
                 {
@@ -310,6 +326,7 @@
             "thread": {
               "type": "string",
               "title": "Thread size",
+              "description": "Thread of the bolt you want to screw in.",
               "default": "M4",
               "oneOf": [
                 {
@@ -333,6 +350,7 @@
             "style": {
               "type": "string",
               "title": "Nut style",
+              "description": "Hex nut: a metal nut sits in a pocket at the bottom. Heat-set: a threaded insert is melted into the hole.",
               "default": "hex-nut",
               "oneOf": [
                 {
@@ -348,6 +366,7 @@
             "length": {
               "type": "number",
               "title": "Nut length",
+              "description": "Length along the slot. Longer nuts spread the load better.",
               "default": 14.0,
               "minimum": 8.0,
               "maximum": 40.0,
@@ -357,6 +376,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Gap between nut and slot, also around the hex nut. Increase it if the nut sticks in the slot.",
               "default": 0.15,
               "minimum": 0.0,
               "maximum": 0.6,
@@ -380,6 +400,7 @@
             "series": {
               "type": "string",
               "title": "Extrusion series",
+              "description": "Size of your extrusion. It sets the width of the slot and the parts that go into it.",
               "default": "20",
               "oneOf": [
                 {
@@ -401,6 +422,7 @@
             "cable_diameter": {
               "type": "number",
               "title": "Cable bundle diameter",
+              "description": "Diameter of the cable or of the whole bundle.",
               "default": 6.0,
               "minimum": 2.5,
               "maximum": 25.0,
@@ -409,6 +431,7 @@
             "style": {
               "type": "string",
               "title": "Clip style",
+              "description": "Open: press the cable in from the side. Closed: thread the cable through, it cannot come out.",
               "default": "open",
               "oneOf": [
                 {
@@ -425,6 +448,7 @@
             "width": {
               "type": "number",
               "title": "Clip width",
+              "description": "Size of the clip along the cable.",
               "default": 10.0,
               "minimum": 5.0,
               "maximum": 30.0,
@@ -433,6 +457,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the ring around the cable. Thinner opens more easily.",
               "default": 2.0,
               "minimum": 1.2,
               "maximum": 5.0,
@@ -455,6 +480,7 @@
             "series": {
               "type": "string",
               "title": "Extrusion series",
+              "description": "Size of your extrusion. It sets the width of the slot and the parts that go into it.",
               "default": "20",
               "oneOf": [
                 {
@@ -476,6 +502,7 @@
             "length": {
               "type": "number",
               "title": "Strip length",
+              "description": "Length of the strip. Print several for a longer extrusion.",
               "default": 100.0,
               "minimum": 20.0,
               "maximum": 250.0,
@@ -484,6 +511,7 @@
             "style": {
               "type": "string",
               "title": "Cover style",
+              "description": "Flush: a flat strip. Arch: a raised strip with a channel for thin cables.",
               "default": "flush",
               "oneOf": [
                 {
@@ -499,6 +527,7 @@
             "clearance": {
               "type": "number",
               "title": "Snap fit clearance",
+              "description": "Gap between the snap legs and the slot. Reduce it if the cover falls out, increase it if it does not go in.",
               "default": 0.15,
               "minimum": 0.0,
               "maximum": 0.5,
@@ -521,6 +550,7 @@
             "series": {
               "type": "string",
               "title": "Extrusion series",
+              "description": "Size of your extrusion. It sets the spacing of the holes and the size of the plate.",
               "default": "20",
               "oneOf": [
                 {
@@ -542,6 +572,7 @@
             "shape": {
               "type": "string",
               "title": "Plate shape",
+              "description": "T joins a post to a beam, L makes a corner, straight joins two extrusions end to end.",
               "default": "t-plate",
               "oneOf": [
                 {
@@ -561,6 +592,7 @@
             "thickness": {
               "type": "number",
               "title": "Thickness",
+              "description": "Thickness of the plate.",
               "default": 5.0,
               "minimum": 3.0,
               "maximum": 10.0,
@@ -569,6 +601,7 @@
             "hole_diameter": {
               "type": "number",
               "title": "Hole diameter (0 = auto)",
+              "description": "Clearance hole for the bolt into the T-nut. 0 takes 5.3 mm for M5 on the 20 and 30 series and 6.4 mm for M6 on the 40 series.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 10.0,
@@ -578,11 +611,13 @@
             "slot_tabs": {
               "type": "boolean",
               "title": "Anti-rotation slot tab",
+              "description": "A ridge that sits in the slot and stops the plate from turning.",
               "default": true
             },
             "countersink": {
               "type": "boolean",
               "title": "Countersink holes",
+              "description": "Sinks flat screw heads into the plate.",
               "default": false
             }
           },
@@ -602,6 +637,7 @@
             "series": {
               "type": "string",
               "title": "Extrusion series",
+              "description": "Size of your extrusion. It sets the width of the slot and the parts that go into it.",
               "default": "20",
               "oneOf": [
                 {
@@ -623,6 +659,7 @@
             "panel_thickness": {
               "type": "number",
               "title": "Panel sheet thickness",
+              "description": "Thickness of your sheet, measured with a calliper.",
               "default": 3.0,
               "minimum": 2.0,
               "maximum": 10.0,
@@ -631,6 +668,7 @@
             "clip_width": {
               "type": "number",
               "title": "Clip width",
+              "description": "Width of the clip along the edge of the panel.",
               "default": 16.0,
               "minimum": 10.0,
               "maximum": 30.0,
@@ -639,6 +677,7 @@
             "overhang": {
               "type": "number",
               "title": "Panel retention overhang",
+              "description": "How far the clip reaches over the panel.",
               "default": 10.0,
               "minimum": 6.0,
               "maximum": 20.0,
@@ -647,6 +686,7 @@
             "clearance": {
               "type": "number",
               "title": "Panel fit clearance",
+              "description": "Extra room for the panel under the clip. Reduce it if the panel rattles.",
               "default": 0.2,
               "minimum": 0.0,
               "maximum": 0.6,
@@ -656,6 +696,7 @@
             "screw_hole": {
               "type": "boolean",
               "title": "Panel lock screw hole",
+              "description": "A hole in the arm of the clip for a screw through the panel.",
               "default": false,
               "x-solidcraft-section": "Locking"
             }
@@ -676,6 +717,7 @@
             "series": {
               "type": "string",
               "title": "Extrusion series",
+              "description": "Size of your extrusion. It sets the distance between the rows of holes.",
               "default": "20",
               "oneOf": [
                 {
@@ -697,6 +739,7 @@
             "length": {
               "type": "number",
               "title": "Plate length along the slots",
+              "description": "Size of the plate along the slots. Holes keep at least 2 mm to its edges.",
               "default": 80.0,
               "minimum": 20.0,
               "maximum": 400.0,
@@ -705,6 +748,7 @@
             "width": {
               "type": "number",
               "title": "Plate width across the rows",
+              "description": "Size of the plate across the slots. Must reach over all rows.",
               "default": 40.0,
               "minimum": 15.0,
               "maximum": 400.0,
@@ -713,6 +757,7 @@
             "thickness": {
               "type": "number",
               "title": "Thickness",
+              "description": "Thickness of the plate. A counterbore needs at least 4 mm.",
               "default": 5.0,
               "minimum": 3.0,
               "maximum": 15.0,
@@ -721,6 +766,7 @@
             "rows": {
               "type": "integer",
               "title": "Extrusion slot rows spanned",
+              "description": "Number of slots the plate is screwed to, side by side. Each gets its own row of holes.",
               "default": 2,
               "minimum": 1,
               "maximum": 6
@@ -728,6 +774,7 @@
             "holes_per_row": {
               "type": "integer",
               "title": "Screw holes per row",
+              "description": "Screw holes along each slot, centred on the plate.",
               "default": 2,
               "minimum": 1,
               "maximum": 10
@@ -735,6 +782,7 @@
             "hole_pitch": {
               "type": "number",
               "title": "Hole pitch along the slot",
+              "description": "Distance between the holes along the slot, centre to centre.",
               "default": 40.0,
               "minimum": 5.0,
               "maximum": 400.0,
@@ -743,6 +791,7 @@
             "hole_diameter": {
               "type": "number",
               "title": "Screw hole diameter (0 = auto)",
+              "description": "Clearance hole for the bolt into the T-nut. 0 takes 5.3 mm for M5 on the 20 and 30 series and 6.4 mm for M6 on the 40 series.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 12.0,
@@ -751,6 +800,7 @@
             "head": {
               "type": "string",
               "title": "Screw head recess",
+              "description": "Counterbore for socket head screws, countersink for flat heads. The heads sit on the side away from the extrusion.",
               "default": "none",
               "oneOf": [
                 {
@@ -771,6 +821,7 @@
             "corner_radius": {
               "type": "number",
               "title": "Corner radius (0 = sharp)",
+              "description": "Rounds the four corners of the plate.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 50.0,
@@ -779,11 +830,13 @@
             "slot_tabs": {
               "type": "boolean",
               "title": "Slot alignment keys",
+              "description": "Ridges that sit in the slots and keep the plate straight.",
               "default": true
             },
             "tab_width": {
               "type": "number",
               "title": "Slot key width (0 = auto)",
+              "description": "Width of the ridges. 0 takes 5.6 mm for the 20 series and 7.6 mm for the others. Must be less than the slot opening.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 12.0,
@@ -796,12 +849,14 @@
             "device_pattern": {
               "type": "boolean",
               "title": "Device hole pattern",
+              "description": "Four more holes in the middle of the plate to screw your device on.",
               "default": false,
               "x-solidcraft-section": "Device pattern"
             },
             "device_spacing_x": {
               "type": "number",
               "title": "Device hole spacing X",
+              "description": "Distance between the device holes along the slots, centre to centre.",
               "default": 20.0,
               "minimum": 5.0,
               "maximum": 400.0,
@@ -814,6 +869,7 @@
             "device_spacing_y": {
               "type": "number",
               "title": "Device hole spacing Y",
+              "description": "Distance between the device holes across the slots, centre to centre.",
               "default": 20.0,
               "minimum": 5.0,
               "maximum": 400.0,
@@ -826,6 +882,7 @@
             "device_hole_diameter": {
               "type": "number",
               "title": "Device hole diameter",
+              "description": "Clearance hole for the screws of the device, for example 3.4 mm for M3.",
               "default": 3.4,
               "minimum": 2.0,
               "maximum": 12.0,
@@ -868,6 +925,7 @@
             "profile": {
               "type": "string",
               "title": "Profile",
+              "description": "Extrusion to lay along the lines. The section is simplified, not the exact one of a maker.",
               "default": "2020",
               "oneOf": [
                 {
@@ -897,6 +955,7 @@
             "slot_type": {
               "type": "string",
               "title": "Slot type",
+              "description": "V-slots have sloped edges for wheels, T-slots have straight ones.",
               "default": "t-slot",
               "oneOf": [
                 {
@@ -915,6 +974,7 @@
             "corner": {
               "type": "string",
               "title": "Corner joints",
+              "description": "Butt: one member runs through, the other stops at its face. Mitre: both are cut at 45°.",
               "default": "butt",
               "oneOf": [
                 {
@@ -931,6 +991,7 @@
             "cut_list": {
               "type": "boolean",
               "title": "Cut list in the reply",
+              "description": "Lists every length to saw, with quantities, and the number of corner brackets.",
               "default": true,
               "x-solidcraft-section": "Cut list"
             },
