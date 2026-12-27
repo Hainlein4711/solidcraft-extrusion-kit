@@ -7,6 +7,7 @@ CLI="${SOLIDCRAFT_CLI:-solidcraft-cli}"
 wasm-tools component new crate/target/wasm32-unknown-unknown/release/extrusion_kit.wasm -o extrusion-kit/extrusion-kit.wasm
 "$CLI" plugin check extrusion-kit
 "$CLI" plugin test extrusion-kit --require-cases
+SOLIDCRAFT_CLI="$CLI" node scripts/check-reuse.mjs extrusion-kit
 rm -f extrusion-kit.zip
 (cd extrusion-kit && zip -rq ../extrusion-kit.zip plugin.json extrusion-kit.wasm icons choices)
 echo "done: extrusion-kit.zip"
