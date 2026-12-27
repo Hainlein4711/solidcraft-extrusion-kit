@@ -5,6 +5,7 @@ mod common;
 mod corner_bracket;
 mod end_cap;
 mod frame_builder;
+mod host;
 mod joining_plate;
 mod mount_plate;
 mod panel_clip;
@@ -15,7 +16,6 @@ mod t_nut;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::commands;
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
@@ -25,6 +25,7 @@ mod component {
     use crate::corner_bracket;
     use crate::end_cap;
     use crate::frame_builder;
+    use crate::host::commands;
     use crate::joining_plate;
     use crate::mount_plate;
     use crate::panel_clip;
@@ -35,25 +36,30 @@ mod component {
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            let result = match entry.as_str() {
-                "end-cap" => run_end_cap(&params),
-                "corner-bracket" => run_corner_bracket(&params),
-                "t-nut" => run_t_nut(&params),
-                "cable-clip" => run_cable_clip(&params),
-                "slot-cover" => run_slot_cover(&params),
-                "joining-plate" => run_joining_plate(&params),
-                "panel-clip" => run_panel_clip(&params),
-                "mount-plate" => run_mount_plate(&params),
-                "frame-builder" => run_frame_builder(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
-            };
-            if result.is_ok() {
-                let _ = commands::run("view.fit", "{}");
-            }
-            result
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
         }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        let result = match entry {
+            "end-cap" => run_end_cap(&params),
+            "corner-bracket" => run_corner_bracket(&params),
+            "t-nut" => run_t_nut(&params),
+            "cable-clip" => run_cable_clip(&params),
+            "slot-cover" => run_slot_cover(&params),
+            "joining-plate" => run_joining_plate(&params),
+            "panel-clip" => run_panel_clip(&params),
+            "mount-plate" => run_mount_plate(&params),
+            "frame-builder" => run_frame_builder(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
+        };
+        if result.is_ok() {
+            let _ = commands::run("view.fit", "{}");
+        }
+        result
     }
 
     fn run_steps(steps: &[Step], fallback: &str) -> Result<String, PluginError> {
