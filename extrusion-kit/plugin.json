@@ -1,8 +1,8 @@
 {
   "id": "extrusion-kit",
   "name": "Extrusion Kit",
-  "version": "0.4.6",
-  "min_host_version": "0.68.0",
+  "version": "0.5.0",
+  "min_host_version": "0.70.0",
   "description": "Parametric 2020–4040 aluminum extrusion frames and parts: frames with a cut list from sketch lines, end caps, 90° corner brackets, T-nuts, cable clips, slot covers, joining, mount plates and panel clips.",
   "capabilities": [
     "commands@0.2"
@@ -25,12 +25,18 @@
       "sketch.inspect",
       "sketch.circle.center",
       "timeline.rename",
-      "frame.member"
+      "frame.member",
+      "document.inspect",
+      "drawing.list",
+      "drawing.create",
+      "drawing.sheet.add",
+      "drawing.note.add",
+      "drawing.close"
     ],
     "limits": {
       "fuel": 1000000000,
       "memory_mib": 64,
-      "deadline_ms": 5000
+      "deadline_ms": 10000
     },
     "ribbon_groups": [
       {
@@ -1003,6 +1009,12 @@
               "minimum": 0.0,
               "maximum": 20.0,
               "unit": "mm"
+            },
+            "add_drawing": {
+              "type": "boolean",
+              "title": "Add cut list as a printable sheet",
+              "description": "Adds an A4 Drawing sheet with bar lengths, quantities, total length and hardware counts, ready to print or export as PDF.",
+              "default": false
             }
           },
           "required": [

@@ -4,7 +4,7 @@
 
 Draw your frame as sketch lines and get the aluminium extrusion members and a cut list in one step, then print the parts that hold it together. Parametric aluminum extrusion hardware for [SolidCraft](https://solidcraft.io/): extrusion frames with a cut list, `2020`, `2040`, `2060`, `3030`, `3060`, and `4040` T-slot & V-slot end caps (standard, foot, cable pass-through, mounting tab, screw-mount), 90° gusseted corner brackets, joining plates, mount plates, printable T-nuts, snap-in slot covers, twist-in cable clips, and enclosure panel clips.
 
-**Requires SolidCraft 0.68.0 or newer.** If the install fails, update SolidCraft first.
+**Requires SolidCraft 0.70.0 or newer.** If the install fails, update SolidCraft first.
 
 ## Install
 
@@ -36,7 +36,7 @@ The plugin requests no folder access, no command groups, and no network permissi
 2. Open **Extrusion Frame**, pick the lines (all from one sketch), and choose the profile, the slot type and the corner joints: **Butt joint (square cuts)**, where the longer member runs through and the other stops at its face, or **Mitre (45° cuts)**.
 3. **Create Frame** draws the extrusion section in a sketch of its own (`2020 T-slot section #…`, beside the frame) and lays the members with SolidCraft's own Frame Member. The members follow the sketch when you change it; run the tool again only to change the profile.
 
-The reply lists one row per cut length — profile, length rounded to 0.5 mm, how many — the total length, and `corner_brackets`: one **90° Extrusion Corner Bracket** per pair of members meeting at an angle (`corner_joints` counts the points where members meet; members ending in line are counted as `inline_joints`, for a joining plate). **Cut allowance per member** adds a saw cut to every listed length; the model keeps the exact length. Mitred lengths are long-point (outside) lengths. Members along X, Y or Z are measured exactly; a slanted member is listed at its mean length, so check its angled ends.
+The reply lists one row per cut length — profile, length rounded to 0.5 mm, how many — the total length, and `corner_brackets`: one **90° Extrusion Corner Bracket** per pair of members meeting at an angle (`corner_joints` counts the points where members meet; members ending in line are counted as `inline_joints`, for a joining plate). **Cut allowance per member** adds a saw cut to every listed length; the model keeps the exact length. **Add cut list as a printable sheet** creates an A4 Drawing (`Frame Cut List`) with bar lengths, quantities, subtotals, total length, and bracket/T-nut counts, ready to print or export as PDF. Mitred lengths are long-point (outside) lengths. Members along X, Y or Z are measured exactly; a slanted member is listed at its mean length, so check its angled ends.
 
 The section is simplified for design and cut lists — outline, a slot in every face of every 20/30/40 mm cell, cavity and centre bore — with the slot sizes the T-nuts and end caps use (slot 6 for `2020`/`2040`, slot 8 for `3030`/`4040`, one slot per face on `4040`). It is not a vendor-exact section. Where three or more members end at one point (a cube corner) or a member ends on another's side, SolidCraft fits that end to the other members' outline, so in the model it reaches into their slots; the cut list gives the square saw cut at their face.
 

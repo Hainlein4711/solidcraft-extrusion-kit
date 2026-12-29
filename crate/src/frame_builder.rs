@@ -161,6 +161,7 @@ pub struct Request {
     pub corner: String,
     pub cut_allowance: f64,
     pub cut_list: bool,
+    pub add_drawing: bool,
     pub picks: Vec<Pick>,
 }
 
@@ -209,6 +210,7 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     let corner = choice(params, "corner", "butt", CORNERS)?;
     let cut_allowance = number(params, "cut_allowance", 0.0, (0.0, 20.0))?;
     let cut_list = boolean(params, "cut_list", true)?;
+    let add_drawing = boolean(params, "add_drawing", false)?;
     let picks = match params.get("lines") {
         None | Some(Value::Null) => return Err(field("lines", "pick the sketch lines to frame")),
         Some(Value::Array(a)) if a.is_empty() => {
@@ -242,6 +244,7 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
         corner,
         cut_allowance,
         cut_list,
+        add_drawing,
         picks,
     })
 }
@@ -568,6 +571,7 @@ pub fn section_origin(lines: &[Line], sec: &Section) -> [f64; 3] {
     ]
 }
 
+#[allow(clippy::too_many_arguments)]
 pub fn reply(
     r: &Request,
     feature: &Value,
@@ -576,6 +580,7 @@ pub fn reply(
     lengths: &[f64],
     from_volume: bool,
     j: Joints,
+    drawing: Option<&str>,
 ) -> Value {
     let mut out = json!({
         "feature": feature,
@@ -627,6 +632,12 @@ pub fn reply(
                     .to_string(),
             );
         }
+    }
+    if let Some(name) = drawing {
+        out["drawing"] = json!(name);
+        notes.push(format!(
+            "Drawing \"{name}\" added: open it from the Drawings panel to print or export as PDF."
+        ));
     }
     notes.push(
         "The members follow the sketch when it changes; run the tool again only to change the profile or the cut list."
@@ -1013,7 +1024,9 @@ mod tests {
             &[520.0, 320.0, 520.0, 320.0],
             false,
             j,
+            Some("Frame Cut List"),
         );
+        assert_eq!(v["drawing"], json!("Frame Cut List"));
         assert_eq!(
             v["cut_list"][0],
             json!({"profile": "2020 T-slot", "length": 520.0, "count": 2})
@@ -1022,7 +1035,8 @@ mod tests {
         assert_eq!(v["corner_brackets"], json!(4));
         assert!(v["notes"].to_string().contains("long-point"));
         let r = request(&json!({"lines": picks(&["l1"]), "cut_list": false})).unwrap();
-        let v = reply(&r, &json!(3), &names, "S", &[1.0], true, Joints::default());
-        assert!(v.get("cut_list").is_none() && v.get("total_length").is_none());
+        assert!(!r.add_drawing);
+        let v = reply(&r, &json!(3), &names, "S", &[1.0], true, Joints::default(), None);
+        assert!(v.get("cut_list").is_none() && v.get("total_length").is_none() && v.get("drawing").is_none());
     }
 }

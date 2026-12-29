@@ -1,0 +1,63 @@
+{
+  "entry": "frame-builder",
+  "description": "A 500 x 300 mm rectangle in 2020 T-slot with butt joints and a printable Frame Cut List drawing sheet.",
+  "design": "rect-frame.sc",
+  "params": {
+    "lines": [
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l1"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l2"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l3"
+      },
+      {
+        "type": "external_sketch_curve",
+        "sketch": 1,
+        "id": "l4"
+      }
+    ],
+    "profile": "2020",
+    "slot_type": "t-slot",
+    "corner": "butt",
+    "add_drawing": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "members": 4,
+        "profile": "2020",
+        "slot_type": "t-slot",
+        "corner": "butt",
+        "corner_joints": 4,
+        "corner_brackets": 4,
+        "inline_joints": 0,
+        "total_length": 1600,
+        "drawing": "Frame Cut List",
+        "cut_list": [
+          {
+            "profile": "2020 T-slot",
+            "length": 520,
+            "count": 2
+          },
+          {
+            "profile": "2020 T-slot",
+            "length": 280,
+            "count": 2
+          }
+        ]
+      }
+    },
+    "model": {
+      "body_count": 4
+    }
+  }
+}

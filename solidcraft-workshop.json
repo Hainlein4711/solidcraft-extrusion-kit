@@ -3,9 +3,9 @@
   "id": "extrusion-kit",
   "name": "Extrusion Kit",
   "kind": "plugin",
-  "version": "0.4.6",
+  "version": "0.5.0",
   "licence": "Apache-2.0",
-  "min_app_version": "0.68.0",
+  "min_app_version": "0.70.0",
   "summary": "Aluminium extrusion frames with a cut list from sketch lines, plus printable 2020–4040 parts: end caps, brackets, plates, T-nuts, slot covers and clips.",
   "description": "README.md",
   "category": "parts",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "extrusion-kit-0.4.6.zip",
+      "asset": "extrusion-kit-0.5.0.zip",
       "role": "package"
     },
     {

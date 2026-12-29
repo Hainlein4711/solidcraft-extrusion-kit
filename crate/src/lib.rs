@@ -3,6 +3,7 @@
 mod cable_clip;
 mod common;
 mod corner_bracket;
+mod cut_sheet;
 mod end_cap;
 mod frame_builder;
 mod host;
@@ -23,6 +24,7 @@ mod component {
     use crate::cable_clip;
     use crate::common::{self, PlanError, Step};
     use crate::corner_bracket;
+    use crate::cut_sheet;
     use crate::end_cap;
     use crate::frame_builder;
     use crate::host::commands;
@@ -248,6 +250,26 @@ mod component {
             }
         }
         let joints = frame_builder::joints(&lines);
+        let drawing = if r.add_drawing {
+            let (rows, total) = frame_builder::cut_list(&r.profile, &lengths, r.cut_allowance);
+            let design = run(
+                "document.inspect",
+                &json!({"timeline": "summary", "bodies": false, "sketches": false}),
+            )?;
+            let drawings = run("drawing.list", &json!({}))?;
+            let name = cut_sheet::unique_name(&drawings, cut_sheet::NAME);
+            let title = design.get("name").and_then(Value::as_str).unwrap_or_default();
+            for (cmd, call) in
+                cut_sheet::steps(&r, &rows, total, bodies.len(), joints, title, &name)
+                    .map_err(from_plan)?
+            {
+                commands::run(cmd, &call.to_string())?;
+            }
+            commands::run("drawing.close", "{}")?;
+            Some(name)
+        } else {
+            None
+        };
         Ok(frame_builder::reply(
             &r,
             &feature,
@@ -256,6 +278,7 @@ mod component {
             &lengths,
             from_volume,
             joints,
+            drawing.as_deref(),
         )
         .to_string())
     }
