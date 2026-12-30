@@ -30,6 +30,7 @@ The plugin requests no folder access, no command groups, and no network permissi
 | `extrusion-kit.cable-clip` | **Twist-In Extrusion Cable Clip** | Twist-in slot cable clip (`open` C-clip or `closed` loop) for 20/30/40 series. |
 | `extrusion-kit.panel-clip` | **Twist-In Enclosure Panel Clip** | Twist-in enclosure panel retainer clip for 2–10 mm acrylic/polycarbonate sheets. |
 | `extrusion-kit.edit-last` | **Edit Last Part** | Reopens the dialog of the last created extrusion part or frame pre-filled with its previous parameters. |
+| `extrusion-kit.frame-panel` | **Live Extrusion BOM Panel** | Opens the docked **Extrusion BOM** panel listing extrusion bar lengths (mm/in) and printed hardware counts as you model. |
 
 ### Extrusion frame
 

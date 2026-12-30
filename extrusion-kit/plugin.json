@@ -1,13 +1,15 @@
 {
   "id": "extrusion-kit",
   "name": "Extrusion Kit",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "min_host_version": "0.70.0",
   "description": "Parametric 2020–4040 and imperial 1010/1515 aluminum extrusion frames and parts: frames with a cut list from sketch lines, end caps, 90° corner brackets, T-nuts, cable clips, slot covers, joining, mount plates and panel clips.",
   "capabilities": [
     "commands@0.2",
     "storage@0.1",
-    "forms@0.1"
+    "forms@0.1",
+    "ui@0.1",
+    "design@0.1"
   ],
   "runtime": {
     "data_format": 1,
@@ -54,7 +56,8 @@
           "slot-cover",
           "cable-clip",
           "panel-clip",
-          "edit-last"
+          "edit-last",
+          "frame-panel"
         ],
         "icon": "icons/extrusion-kit.svg"
       }
@@ -1092,8 +1095,137 @@
           "x-solidcraft-icon": "icons/edit-last.svg",
           "properties": {}
         }
+      },
+      {
+        "name": "frame-panel",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Live Extrusion BOM Panel",
+          "x-solidcraft-icon": "icons/frame-panel.svg",
+          "additionalProperties": true,
+          "properties": {}
+        }
+      },
+      {
+        "name": "frame-changed",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {}
+        }
       }
-    ]
+    ],
+    "listeners": [
+      {
+        "entry": "frame-changed",
+        "on": [
+          "design.changed"
+        ]
+      }
+    ],
+    "ui": {
+      "ui_version": 1,
+      "panels": [
+        {
+          "id": "extrusion-bom",
+          "title": "Extrusion BOM",
+          "zones": [
+            "bottom",
+            "right"
+          ],
+          "initially_visible": false,
+          "layout": {
+            "root": 0,
+            "nodes": [
+              {
+                "widget": {
+                  "group": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "toolbar": [
+                    {
+                      "label": "Refresh",
+                      "icon": null,
+                      "entry": "frame-panel"
+                    },
+                    {
+                      "label": "Edit Last",
+                      "icon": null,
+                      "entry": "edit-last"
+                    }
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "table": {
+                    "bind": "/parts",
+                    "row_id": "id",
+                    "columns": [
+                      {
+                        "key": "part",
+                        "label": "Part",
+                        "unit": null
+                      },
+                      {
+                        "key": "kind",
+                        "label": "Type",
+                        "unit": null
+                      },
+                      {
+                        "key": "length",
+                        "label": "Length",
+                        "unit": "length"
+                      },
+                      {
+                        "key": "qty",
+                        "label": "Qty",
+                        "unit": null
+                      }
+                    ],
+                    "select": "none",
+                    "on_select": null,
+                    "on_edit": null
+                  }
+                }
+              },
+              {
+                "widget": {
+                  "form": {
+                    "bind": "/summary",
+                    "fields": [
+                      {
+                        "key": "state",
+                        "label": "Status",
+                        "kind": "text",
+                        "choices": [],
+                        "on_change": null
+                      },
+                      {
+                        "key": "totals",
+                        "label": "Totals",
+                        "kind": "text",
+                        "choices": [],
+                        "on_change": null
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "workspaces": []
+    }
   },
   "updates": {
     "github": "Hainlein4711/solidcraft-extrusion-kit"

@@ -1,0 +1,14 @@
+{
+  "entry": "frame-panel",
+  "description": "Open and populate the live Extrusion BOM panel on an empty/sketch design.",
+  "design": "rect-frame.sc",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "members": 0,
+        "hardware": 0
+      }
+    }
+  }
+}

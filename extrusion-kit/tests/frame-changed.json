@@ -1,0 +1,16 @@
+{
+  "entry": "frame-changed",
+  "description": "Handle design.changed listener notification cleanly.",
+  "design": "rect-frame.sc",
+  "params": {
+    "design": {
+      "document_id": "d",
+      "revision": "r1"
+    }
+  },
+  "expect": {
+    "reply": {
+      "result": {}
+    }
+  }
+}

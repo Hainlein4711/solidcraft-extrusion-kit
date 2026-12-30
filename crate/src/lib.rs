@@ -9,17 +9,19 @@ mod frame_builder;
 mod host;
 mod joining_plate;
 mod mount_plate;
+mod panel;
 mod panel_clip;
 mod slot_cover;
 mod t_nut;
 
 #[cfg(target_arch = "wasm32")]
 mod component {
-    wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+    wit_bindgen::generate!({ path: "wit", world: "panel-plugin" });
 
-    use craft::plugin::{forms, storage};
-    use craft::plugin::types::{FieldFailure, PluginError};
+    use craft::plugin::types::{Datum, FieldFailure, PluginError, Value as Cell};
+    use craft::plugin::{forms, storage, ui};
     use exports::craft::plugin::entry::Guest;
+    use exports::craft::plugin::ui_provider;
     use serde_json::{Value, json};
 
     use crate::cable_clip;
@@ -31,6 +33,7 @@ mod component {
     use crate::host::commands;
     use crate::joining_plate;
     use crate::mount_plate;
+    use crate::panel;
     use crate::panel_clip;
     use crate::slot_cover;
     use crate::t_nut;
@@ -57,15 +60,18 @@ mod component {
             "panel-clip" => run_panel_clip(&params),
             "mount-plate" => run_mount_plate(&params),
             "frame-builder" => run_frame_builder(&params),
+            "frame-panel" => run_frame_panel(),
+            "frame-changed" => {
+                ui::set_data(panel::PANEL, &to_data(panel::stale_data()))?;
+                Ok("{}".into())
+            }
             "edit-last" => run_edit_last(),
             other => Err(invalid("entry", format!("unknown entry: {other}"))),
         };
-        if result.is_ok() {
+        if result.is_ok() && !matches!(entry, "frame-panel" | "frame-changed" | "edit-last") {
             let _ = commands::run("view.fit", "{}");
-            if entry != "edit-last" {
-                let saved = json!({ "entry": entry, "params": params });
-                let _ = storage::put_blob("last_run.json", saved.to_string().as_bytes(), false, false);
-            }
+            let saved = json!({ "entry": entry, "params": params });
+            let _ = storage::put_blob("last_run.json", saved.to_string().as_bytes(), false, false);
         }
         result
     }
@@ -351,6 +357,122 @@ mod component {
             field: field.into(),
             reason: reason.into(),
         })
+    }
+
+    fn run_frame_panel() -> Result<String, PluginError> {
+        let measure = run("inspect.measure", &json!({}))?;
+        let summary = panel::build_data(&measure);
+        ui::clear_data(panel::PANEL)?;
+        ui::set_data(panel::PANEL, &to_data(summary.data))?;
+        ui::show_panel(panel::PANEL, true)?;
+        Ok(json!({
+            "members": summary.members,
+            "hardware": summary.hardware,
+            "total_length_mm": summary.total_length_mm,
+        })
+        .to_string())
+    }
+
+    fn to_data(cells: Vec<(String, panel::Cell)>) -> Vec<Datum> {
+        cells
+            .into_iter()
+            .map(|(path, cell)| Datum {
+                path,
+                value: match cell {
+                    panel::Cell::Text(t) => Cell::Text(t),
+                    panel::Cell::Number(n) => Cell::Number(n),
+                },
+            })
+            .collect()
+    }
+
+    impl ui_provider::Guest for Plugin {
+        fn describe() -> ui::Declarations {
+            declarations()
+        }
+        fn on_event(_event: ui::UiEvent) -> Result<(), PluginError> {
+            Ok(())
+        }
+        fn on_enter(_workspace: String) -> Result<(), PluginError> {
+            Ok(())
+        }
+        fn on_exit(_workspace: String) -> Result<(), PluginError> {
+            Ok(())
+        }
+    }
+
+    fn declarations() -> ui::Declarations {
+        use ui::{
+            ButtonSpec, Column, Declarations, DockZone, Field, FieldKind, FormSpec, Layout, Node,
+            PanelSpec, SelectionMode, TableSpec, Widget,
+        };
+        let col = |key: &str, label: &str, unit: Option<&str>| Column {
+            key: key.into(),
+            label: label.into(),
+            unit: unit.map(str::to_string),
+        };
+        let field = |key: &str, label: &str| Field {
+            key: key.into(),
+            label: label.into(),
+            kind: FieldKind::Text,
+            choices: Vec::new(),
+            on_change: None,
+        };
+        Declarations {
+            ui_version: 1,
+            panels: vec![PanelSpec {
+                id: panel::PANEL.into(),
+                title: "Extrusion BOM".into(),
+                zones: vec![DockZone::Bottom, DockZone::Right],
+                layout: Layout {
+                    root: 0,
+                    nodes: vec![
+                        Node {
+                            widget: Widget::Group(vec![1, 2, 3]),
+                        },
+                        Node {
+                            widget: Widget::Toolbar(vec![
+                                ButtonSpec {
+                                    label: "Refresh".into(),
+                                    icon: None,
+                                    entry: "frame-panel".into(),
+                                },
+                                ButtonSpec {
+                                    label: "Edit Last".into(),
+                                    icon: None,
+                                    entry: "edit-last".into(),
+                                },
+                            ]),
+                        },
+                        Node {
+                            widget: Widget::Table(TableSpec {
+                                bind: "/parts".into(),
+                                row_id: "id".into(),
+                                columns: vec![
+                                    col("part", "Part", None),
+                                    col("kind", "Type", None),
+                                    col("length", "Length", Some("length")),
+                                    col("qty", "Qty", None),
+                                ],
+                                select: SelectionMode::None,
+                                on_select: None,
+                                on_edit: None,
+                            }),
+                        },
+                        Node {
+                            widget: Widget::Form(FormSpec {
+                                bind: "/summary".into(),
+                                fields: vec![
+                                    field("state", "Status"),
+                                    field("totals", "Totals"),
+                                ],
+                            }),
+                        },
+                    ],
+                },
+            }],
+            workspaces: Vec::new(),
+        }
     }
 
     export!(Plugin);
