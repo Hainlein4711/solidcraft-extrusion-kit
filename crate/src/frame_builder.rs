@@ -8,9 +8,11 @@
 
 use serde_json::{Value, json};
 
-use crate::common::{PlanError, SlotDims, boolean, choice, field, number, round, slot_dims};
+use crate::common::{
+    PlanError, SlotDims, boolean, choice, field, number, round, slot_dims, slot_dims_series,
+};
 
-pub const PROFILES: &[&str] = &["2020", "2040", "3030", "4040"];
+pub const PROFILES: &[&str] = &["2020", "2040", "3030", "4040", "1010", "1515"];
 pub const SLOTS: &[&str] = &["t-slot", "v-slot"];
 pub const CORNERS: &[&str] = &["butt", "mitre"];
 
@@ -44,19 +46,26 @@ impl Section {
 
 /// The section of a profile name. 2040 stands upright: 20 mm wide (x), 40 mm tall (y).
 pub fn section(name: &str) -> Result<Section, PlanError> {
-    let (pitch, nx, ny, bore) = match name {
-        "2020" => (20, 1, 1, 4.2),
-        "2040" => (20, 1, 2, 4.2),
-        "3030" => (30, 1, 1, 6.8),
-        "4040" => (40, 1, 1, 8.5),
-        _ => return Err(field("profile", "must be one of: 2020, 2040, 3030, 4040")),
+    let (pitch, nx, ny, bore, slot) = match name {
+        "2020" => (20.0, 1, 1, 4.2, slot_dims(20)),
+        "2040" => (20.0, 1, 2, 4.2, slot_dims(20)),
+        "3030" => (30.0, 1, 1, 6.8, slot_dims(30)),
+        "4040" => (40.0, 1, 1, 8.5, slot_dims(40)),
+        "1010" => (25.4, 1, 1, 5.2, slot_dims_series("10").unwrap_or_else(|| slot_dims(20))),
+        "1515" => (38.1, 1, 1, 6.8, slot_dims_series("15").unwrap_or_else(|| slot_dims(30))),
+        _ => {
+            return Err(field(
+                "profile",
+                "must be one of: 2020, 2040, 3030, 4040, 1010, 1515",
+            ));
+        }
     };
     Ok(Section {
-        pitch: f64::from(pitch),
+        pitch,
         nx,
         ny,
         bore,
-        slot: slot_dims(pitch),
+        slot,
     })
 }
 
@@ -162,6 +171,7 @@ pub struct Request {
     pub cut_allowance: f64,
     pub cut_list: bool,
     pub add_drawing: bool,
+    pub units: String,
     pub picks: Vec<Pick>,
 }
 
@@ -211,6 +221,7 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     let cut_allowance = number(params, "cut_allowance", 0.0, (0.0, 20.0))?;
     let cut_list = boolean(params, "cut_list", true)?;
     let add_drawing = boolean(params, "add_drawing", false)?;
+    let units = choice(params, "units", "mm", &["mm", "in"])?;
     let picks = match params.get("lines") {
         None | Some(Value::Null) => return Err(field("lines", "pick the sketch lines to frame")),
         Some(Value::Array(a)) if a.is_empty() => {
@@ -245,6 +256,7 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
         cut_allowance,
         cut_list,
         add_drawing,
+        units,
         picks,
     })
 }
@@ -635,6 +647,7 @@ pub fn reply(
     }
     if let Some(name) = drawing {
         out["drawing"] = json!(name);
+        out["units"] = json!(r.units);
         notes.push(format!(
             "Drawing \"{name}\" added: open it from the Drawings panel to print or export as PDF."
         ));

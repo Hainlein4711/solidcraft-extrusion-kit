@@ -1,7 +1,7 @@
 use serde_json::{Value, json};
 
 use crate::common::{
-    PlanError, Step, box_step, choice, cylinder_step, field, number, round, slot_dims,
+    PlanError, Step, box_step, choice, cylinder_step, field, number, round, slot_dims_series,
 };
 
 const OVERRUN: f64 = 1.0;
@@ -27,18 +27,18 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     if !params.is_object() {
         return Err(field("params", "must be an object"));
     }
-    let series = choice(params, "series", "20", &["20", "30", "40"])?;
-    let thread = choice(params, "thread", "M4", &["M3", "M4", "M5", "M6"])?;
+    let series = choice(params, "series", "20", &["20", "30", "40", "10", "15"])?;
+    let thread = choice(
+        params,
+        "thread",
+        "M4",
+        &["M3", "M4", "M5", "M6", "#10-32", "1/4-20"],
+    )?;
     let style = choice(params, "style", "hex-nut", &["hex-nut", "heat-set"])?;
     let length = number(params, "length", 14.0, (8.0, 40.0))?;
     let clearance = number(params, "clearance", 0.15, (0.0, 0.6))?;
 
-    let slot = match series.as_str() {
-        "20" => slot_dims(20),
-        "30" => slot_dims(30),
-        "40" => slot_dims(40),
-        _ => return Err(field("series", "unknown series")),
-    };
+    let slot = slot_dims_series(&series).ok_or_else(|| field("series", "unknown series"))?;
     // The neck passes the slot opening with 0.4 mm to spare, the base fills the space under the lip.
     let (base_w, base_h, neck_w, neck_h) = (
         slot.nut_width - clearance,
@@ -52,6 +52,8 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
         "M4" => (4.5, 7.0, 3.2, 5.6),
         "M5" => (5.5, 8.0, 4.0, 6.4),
         "M6" => (6.6, 10.0, 5.0, 8.0),
+        "#10-32" => (5.1, 9.53, 3.3, 6.4),
+        "1/4-20" => (6.7, 11.11, 5.6, 8.0),
         _ => return Err(field("thread", "unknown thread")),
     };
 
@@ -184,5 +186,9 @@ mod tests {
         assert_eq!(steps(&r, 0.0).len(), 7);
         let r2 = request(&json!({"series": "30", "thread": "M5", "style": "heat-set"})).unwrap();
         assert_eq!(steps(&r2, 0.0).len(), 3);
+        let r3 = request(&json!({"series": "10", "thread": "#10-32"})).unwrap();
+        assert_eq!(steps(&r3, 0.0).len(), 7);
+        let r4 = request(&json!({"series": "15", "thread": "1/4-20"})).unwrap();
+        assert_eq!(steps(&r4, 0.0).len(), 7);
     }
 }

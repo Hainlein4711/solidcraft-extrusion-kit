@@ -1,0 +1,19 @@
+{
+  "entry": "end-cap",
+  "description": "Create a 1515 (1.5 x 1.5 in) imperial extrusion end cap.",
+  "params": {
+    "profile": "1515",
+    "variant": "standard"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "profile": "1515",
+        "variant": "standard"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

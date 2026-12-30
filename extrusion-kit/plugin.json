@@ -1,13 +1,16 @@
 {
   "id": "extrusion-kit",
   "name": "Extrusion Kit",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "min_host_version": "0.70.0",
-  "description": "Parametric 2020–4040 aluminum extrusion frames and parts: frames with a cut list from sketch lines, end caps, 90° corner brackets, T-nuts, cable clips, slot covers, joining, mount plates and panel clips.",
+  "description": "Parametric 2020–4040 and imperial 1010/1515 aluminum extrusion frames and parts: frames with a cut list from sketch lines, end caps, 90° corner brackets, T-nuts, cable clips, slot covers, joining, mount plates and panel clips.",
   "capabilities": [
-    "commands@0.2"
+    "commands@0.2",
+    "storage@0.1",
+    "forms@0.1"
   ],
   "runtime": {
+    "data_format": 1,
     "module": "extrusion-kit.wasm",
     "commands": [
       "inspect.measure",
@@ -50,7 +53,8 @@
           "t-nut",
           "slot-cover",
           "cable-clip",
-          "panel-clip"
+          "panel-clip",
+          "edit-last"
         ],
         "icon": "icons/extrusion-kit.svg"
       }
@@ -99,6 +103,14 @@
                   "const": "3060",
                   "title": "3060 (30 × 60 mm)",
                   "x-solidcraft-image": "choices/prof-3060.png"
+                },
+                {
+                  "const": "1010",
+                  "title": "1010 (1.0 × 1.0 in / 25.4 mm)"
+                },
+                {
+                  "const": "1515",
+                  "title": "1515 (1.5 × 1.5 in / 38.1 mm)"
                 }
               ],
               "x-solidcraft-section": "Profile & variant",
@@ -324,6 +336,14 @@
                 {
                   "const": "40",
                   "title": "40-series (8 mm slot)"
+                },
+                {
+                  "const": "10",
+                  "title": "10-series (1.0 in / 1010)"
+                },
+                {
+                  "const": "15",
+                  "title": "15-series (1.5 in / 1515)"
                 }
               ],
               "x-solidcraft-section": "Specification",
@@ -350,6 +370,14 @@
                 {
                   "const": "M6",
                   "title": "M6"
+                },
+                {
+                  "const": "#10-32",
+                  "title": "#10-32 UNF"
+                },
+                {
+                  "const": "1/4-20",
+                  "title": "1/4-20 UNC"
                 }
               ]
             },
@@ -953,6 +981,14 @@
                   "const": "4040",
                   "title": "4040 (40 × 40 mm, slot 8)",
                   "x-solidcraft-image": "choices/prof-4040.png"
+                },
+                {
+                  "const": "1010",
+                  "title": "1010 (1.0 × 1.0 in / 25.4 mm)"
+                },
+                {
+                  "const": "1515",
+                  "title": "1515 (1.5 × 1.5 in / 38.1 mm)"
                 }
               ],
               "x-solidcraft-section": "Profile",
@@ -1013,8 +1049,28 @@
             "add_drawing": {
               "type": "boolean",
               "title": "Add cut list as a printable sheet",
-              "description": "Adds an A4 Drawing sheet with bar lengths, quantities, total length and hardware counts, ready to print or export as PDF.",
+              "description": "Adds an A4 or US Letter Drawing sheet with bar lengths, quantities, total length and hardware counts, ready to print or export as PDF.",
               "default": false
+            },
+            "units": {
+              "type": "string",
+              "title": "Sheet units",
+              "description": "Millimetres on A4 or Inches on US Letter for the printable cut list.",
+              "default": "mm",
+              "oneOf": [
+                {
+                  "const": "mm",
+                  "title": "Millimetres (A4)"
+                },
+                {
+                  "const": "in",
+                  "title": "Inches (US Letter)"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "add_drawing",
+                "eq": true
+              }
             }
           },
           "required": [
@@ -1023,6 +1079,18 @@
           "x-solidcraft-submit-label": "Create Frame",
           "x-solidcraft-icon": "icons/frame-builder.svg",
           "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "edit-last",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Edit Last Part",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Reopen Last Dialog",
+          "x-solidcraft-icon": "icons/edit-last.svg",
+          "properties": {}
         }
       }
     ]

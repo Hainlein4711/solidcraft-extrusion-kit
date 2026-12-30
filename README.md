@@ -20,15 +20,16 @@ The plugin requests no folder access, no command groups, and no network permissi
 
 | Tool | In the Extrusion Kit drop-down | Description |
 |---|---|---|
-| `extrusion-kit.frame-builder` | **Extrusion Frame** | Lays `2020`, `2040`, `3030` or `4040` T-slot or V-slot members along picked sketch lines, with butt or mitre corners, and replies with a cut list and the number of corner brackets. |
-| `extrusion-kit.end-cap` | **Aluminum Extrusion End Cap** | End caps for `2020`, `2040`, `2060`, `4040`, `3030`, `3060` (T-Slot & V-Slot) in 5 variants: `standard`, `foot`, `cable`, `mount-tab`, `screw`. |
+| `extrusion-kit.frame-builder` | **Extrusion Frame** | Lays `2020`, `2040`, `3030`, `4040`, `1010` or `1515` T-slot or V-slot members along picked sketch lines, with butt or mitre corners, and replies with a cut list and the number of corner brackets. |
+| `extrusion-kit.end-cap` | **Aluminum Extrusion End Cap** | End caps for `2020`, `2040`, `2060`, `4040`, `3030`, `3060`, `1010`, `1515` (T-Slot & V-Slot) in 5 variants: `standard`, `foot`, `cable`, `mount-tab`, `screw`. |
 | `extrusion-kit.corner-bracket` | **90° Extrusion Corner Bracket** | 90° corner bracket with triangular side gussets, anti-rotation slot tabs, and bolt holes for `2020`, `3030`, `4040`. |
 | `extrusion-kit.joining-plate` | **Extrusion Joining Plate** | Flat `straight`, `l-plate`, or `t-plate` joining plate on 20/30/40 mm pitch with optional slot tab and countersinks. |
 | `extrusion-kit.mount-plate` | **Extrusion Mount Plate** | Rectangular adapter plate that screws onto 1–6 slot rows of a 20/30/40 series, with optional counterbores or countersinks, rounded corners, slot keys, and a centred device hole pattern. |
-| `extrusion-kit.t-nut` | **Printable T-Slot Nut** | Printable drop-in T-slot nut (`M3`–`M6`, captive hex nut pocket or heat-set insert bore) for 20/30/40 series. |
+| `extrusion-kit.t-nut` | **Printable T-Slot Nut** | Printable drop-in T-slot nut (`M3`–`M6`, `#10-32`, `1/4-20`, captive hex nut pocket or heat-set insert bore) for 20/30/40 and 10/15 series. |
 | `extrusion-kit.slot-cover` | **Snap-In Extrusion Slot Cover** | Snap-in T-slot/V-slot strip cover (`flush` or `cable-arch`) for 20/30/40 series. |
 | `extrusion-kit.cable-clip` | **Twist-In Extrusion Cable Clip** | Twist-in slot cable clip (`open` C-clip or `closed` loop) for 20/30/40 series. |
 | `extrusion-kit.panel-clip` | **Twist-In Enclosure Panel Clip** | Twist-in enclosure panel retainer clip for 2–10 mm acrylic/polycarbonate sheets. |
+| `extrusion-kit.edit-last` | **Edit Last Part** | Reopens the dialog of the last created extrusion part or frame pre-filled with its previous parameters. |
 
 ### Extrusion frame
 
@@ -36,7 +37,7 @@ The plugin requests no folder access, no command groups, and no network permissi
 2. Open **Extrusion Frame**, pick the lines (all from one sketch), and choose the profile, the slot type and the corner joints: **Butt joint (square cuts)**, where the longer member runs through and the other stops at its face, or **Mitre (45° cuts)**.
 3. **Create Frame** draws the extrusion section in a sketch of its own (`2020 T-slot section #…`, beside the frame) and lays the members with SolidCraft's own Frame Member. The members follow the sketch when you change it; run the tool again only to change the profile.
 
-The reply lists one row per cut length — profile, length rounded to 0.5 mm, how many — the total length, and `corner_brackets`: one **90° Extrusion Corner Bracket** per pair of members meeting at an angle (`corner_joints` counts the points where members meet; members ending in line are counted as `inline_joints`, for a joining plate). **Cut allowance per member** adds a saw cut to every listed length; the model keeps the exact length. **Add cut list as a printable sheet** creates an A4 Drawing (`Frame Cut List`) with bar lengths, quantities, subtotals, total length, and bracket/T-nut counts, ready to print or export as PDF. Mitred lengths are long-point (outside) lengths. Members along X, Y or Z are measured exactly; a slanted member is listed at its mean length, so check its angled ends.
+The reply lists one row per cut length — profile, length rounded to 0.5 mm, how many — the total length, and `corner_brackets`: one **90° Extrusion Corner Bracket** per pair of members meeting at an angle (`corner_joints` counts the points where members meet; members ending in line are counted as `inline_joints`, for a joining plate). **Cut allowance per member** adds a saw cut to every listed length; the model keeps the exact length. **Add cut list as a printable sheet** creates an A4 (mm) or US Letter (inches) Drawing (`Frame Cut List`) with bar lengths, quantities, subtotals, total length, and bracket/T-nut counts, ready to print or export as PDF. Mitred lengths are long-point (outside) lengths. Members along X, Y or Z are measured exactly; a slanted member is listed at its mean length, so check its angled ends.
 
 The section is simplified for design and cut lists — outline, a slot in every face of every 20/30/40 mm cell, cavity and centre bore — with the slot sizes the T-nuts and end caps use (slot 6 for `2020`/`2040`, slot 8 for `3030`/`4040`, one slot per face on `4040`). It is not a vendor-exact section. Where three or more members end at one point (a cube corner) or a member ends on another's side, SolidCraft fits that end to the other members' outline, so in the model it reaches into their slots; the cut list gives the square saw cut at their face.
 

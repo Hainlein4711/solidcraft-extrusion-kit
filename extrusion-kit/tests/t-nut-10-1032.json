@@ -1,0 +1,21 @@
+{
+  "entry": "t-nut",
+  "description": "Create a 10-series (1010) imperial T-slot nut with #10-32 hex nut pocket.",
+  "params": {
+    "series": "10",
+    "thread": "#10-32",
+    "style": "hex-nut"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "series": "10",
+        "thread": "#10-32",
+        "style": "hex-nut"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

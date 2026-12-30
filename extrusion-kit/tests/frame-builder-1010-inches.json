@@ -1,0 +1,33 @@
+{
+  "entry": "frame-builder",
+  "description": "A 500 x 300 mm rectangle in 1010 imperial T-slot with a US Letter cut-list sheet in inches.",
+  "design": "rect-frame.sc",
+  "params": {
+    "lines": [
+      { "type": "external_sketch_curve", "sketch": 1, "id": "l1" },
+      { "type": "external_sketch_curve", "sketch": 1, "id": "l2" },
+      { "type": "external_sketch_curve", "sketch": 1, "id": "l3" },
+      { "type": "external_sketch_curve", "sketch": 1, "id": "l4" }
+    ],
+    "profile": "1010",
+    "slot_type": "t-slot",
+    "corner": "butt",
+    "add_drawing": true,
+    "units": "in"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "members": 4,
+        "profile": "1010",
+        "slot_type": "t-slot",
+        "corner": "butt",
+        "units": "in",
+        "drawing": "Frame Cut List"
+      }
+    },
+    "model": {
+      "body_count": 4
+    }
+  }
+}

@@ -2,10 +2,12 @@ use serde_json::{Value, json};
 
 use crate::common::{
     PlanError, Step, boolean, box_step, choice, counterbore_step, cylinder_step, field, number,
-    round, slot_dims,
+    round, slot_dims, slot_dims_series,
 };
 
-pub const PROFILES: &[&str] = &["2020", "2040", "2060", "4040", "3030", "3060"];
+pub const PROFILES: &[&str] = &[
+    "2020", "2040", "2060", "4040", "3030", "3060", "1010", "1515",
+];
 pub const SLOTS: &[&str] = &["t-slot", "v-slot"];
 pub const VARIANTS: &[&str] = &["standard", "foot", "cable", "mount-tab", "screw"];
 const OVERRUN: f64 = 1.0;
@@ -64,6 +66,20 @@ pub fn profile_spec(name: &str) -> Result<ProfileSpec, PlanError> {
             ny: 2,
             bore: 6.8,
             slot_w: slot_dims(30).opening,
+        }),
+        "1010" => Ok(ProfileSpec {
+            pitch: 25.4,
+            nx: 1,
+            ny: 1,
+            bore: 5.2,
+            slot_w: slot_dims_series("10").map(|s| s.opening).unwrap_or(6.5),
+        }),
+        "1515" => Ok(ProfileSpec {
+            pitch: 38.1,
+            nx: 1,
+            ny: 1,
+            bore: 6.8,
+            slot_w: slot_dims_series("15").map(|s| s.opening).unwrap_or(8.2),
         }),
         _ => Err(field("profile", "unknown extrusion profile")),
     }

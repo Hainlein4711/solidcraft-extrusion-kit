@@ -179,6 +179,28 @@ pub fn slot_dims(pitch: u32) -> SlotDims {
     }
 }
 
+/// Nominal slot dimensions by series key (`"20"`, `"30"`, `"40"`, or imperial `"10"` / `"15"`).
+pub fn slot_dims_series(series: &str) -> Option<SlotDims> {
+    match series {
+        "20" => Some(slot_dims(20)),
+        "30" => Some(slot_dims(30)),
+        "40" => Some(slot_dims(40)),
+        "10" => Some(SlotDims {
+            opening: 6.5,
+            lip: 1.8,
+            nut_width: 11.2,
+            nut_height: 3.2,
+        }),
+        "15" => Some(SlotDims {
+            opening: 8.2,
+            lip: 3.0,
+            nut_width: 16.0,
+            nut_height: 4.6,
+        }),
+        _ => None,
+    }
+}
+
 /// The extrusion series offered by the series-based entries, by pitch in mm.
 pub const SERIES: &[&str] = &["20", "30", "40"];
 
