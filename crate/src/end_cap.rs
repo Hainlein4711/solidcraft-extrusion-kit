@@ -23,7 +23,7 @@ pub struct ProfileSpec {
     pub slot_w: f64,
 }
 
-pub fn profile_spec(name: &str) -> Result<ProfileSpec, PlanError> {
+pub fn profile_spec_for(name: &str, slot_type: &str) -> Result<ProfileSpec, PlanError> {
     match name {
         "2020" => Ok(ProfileSpec {
             pitch: 20.0,
@@ -43,6 +43,13 @@ pub fn profile_spec(name: &str) -> Result<ProfileSpec, PlanError> {
             pitch: 20.0,
             nx: 1,
             ny: 3,
+            bore: 4.2,
+            slot_w: slot_dims(20).opening,
+        }),
+        "4040" if slot_type == "v-slot" => Ok(ProfileSpec {
+            pitch: 20.0,
+            nx: 2,
+            ny: 2,
             bore: 4.2,
             slot_w: slot_dims(20).opening,
         }),
@@ -85,6 +92,11 @@ pub fn profile_spec(name: &str) -> Result<ProfileSpec, PlanError> {
     }
 }
 
+#[cfg(test)]
+pub fn profile_spec(name: &str) -> Result<ProfileSpec, PlanError> {
+    profile_spec_for(name, "t-slot")
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct Request {
     pub profile_name: String,
@@ -104,8 +116,8 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
         return Err(field("params", "must be an object"));
     }
     let profile_name = choice(params, "profile", "2020", PROFILES)?;
-    let spec = profile_spec(&profile_name)?;
     let slot_type = choice(params, "slot_type", "t-slot", SLOTS)?;
+    let spec = profile_spec_for(&profile_name, &slot_type)?;
     let variant = choice(params, "variant", "standard", VARIANTS)?;
     let default_t = if variant == "foot" { 7.0 } else { 4.0 };
     let cap_thickness = number(params, "cap_thickness", default_t, (2.0, 25.0))?;
@@ -322,6 +334,18 @@ mod tests {
     fn profile_4040_matches_frame_builder() {
         let spec = profile_spec("4040").unwrap();
         let sec = crate::frame_builder::section("4040").unwrap();
+        assert_eq!(spec.pitch, sec.pitch);
+        assert_eq!(spec.nx, sec.nx);
+        assert_eq!(spec.ny, sec.ny);
+        assert_eq!(spec.bore, sec.bore);
+        assert_eq!(spec.slot_w, sec.slot.opening);
+    }
+
+    #[test]
+    fn profile_4040_v_slot_matches_frame_builder() {
+        let spec = profile_spec_for("4040", "v-slot").unwrap();
+        let sec = crate::frame_builder::section_for("4040", true).unwrap();
+        assert_eq!((spec.pitch, spec.nx, spec.ny), (20.0, 2, 2));
         assert_eq!(spec.pitch, sec.pitch);
         assert_eq!(spec.nx, sec.nx);
         assert_eq!(spec.ny, sec.ny);

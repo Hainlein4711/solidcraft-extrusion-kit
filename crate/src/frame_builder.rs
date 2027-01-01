@@ -45,11 +45,13 @@ impl Section {
 }
 
 /// The section of a profile name. 2040 stands upright: 20 mm wide (x), 40 mm tall (y).
-pub fn section(name: &str) -> Result<Section, PlanError> {
+/// `4040` with `v_slot == true` uses the 2×2 double-track V-slot section (20 mm pitch, slot 6).
+pub fn section_for(name: &str, v_slot: bool) -> Result<Section, PlanError> {
     let (pitch, nx, ny, bore, slot) = match name {
         "2020" => (20.0, 1, 1, 4.2, slot_dims(20)),
         "2040" => (20.0, 1, 2, 4.2, slot_dims(20)),
         "3030" => (30.0, 1, 1, 6.8, slot_dims(30)),
+        "4040" if v_slot => (20.0, 2, 2, 4.2, slot_dims(20)),
         "4040" => (40.0, 1, 1, 8.5, slot_dims(40)),
         "1010" => (25.4, 1, 1, 5.2, slot_dims_series("10").unwrap_or_else(|| slot_dims(20))),
         "1515" => (38.1, 1, 1, 6.8, slot_dims_series("15").unwrap_or_else(|| slot_dims(30))),
@@ -67,6 +69,11 @@ pub fn section(name: &str) -> Result<Section, PlanError> {
         bore,
         slot,
     })
+}
+
+#[cfg(test)]
+pub fn section(name: &str) -> Result<Section, PlanError> {
+    section_for(name, false)
 }
 
 /// One slot in its own frame: `a` across the slot from its centre line, `d` into the profile
@@ -215,8 +222,8 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
         return Err(field("params", "must be an object"));
     }
     let profile = choice(params, "profile", "2020", PROFILES)?;
-    let section = section(&profile)?;
     let v_slot = choice(params, "slot_type", "t-slot", SLOTS)? == "v-slot";
+    let section = section_for(&profile, v_slot)?;
     let corner = choice(params, "corner", "butt", CORNERS)?;
     let cut_allowance = number(params, "cut_allowance", 0.0, (0.0, 20.0))?;
     let cut_list = boolean(params, "cut_list", true)?;
@@ -757,6 +764,19 @@ mod tests {
         assert_eq!(outline(&s, false).len(), 4 + 6 * 10);
         assert_eq!(bores(&s), vec![[0.0, -10.0], [0.0, 10.0]]);
         assert_eq!(bores(&section("2020").unwrap()), vec![[0.0, 0.0]]);
+    }
+
+    #[test]
+    fn a_4040_v_slot_has_two_slots_per_side_and_four_bores() {
+        let s = section_for("4040", true).unwrap();
+        assert_eq!((s.width(), s.height()), (40.0, 40.0));
+        assert_eq!((s.pitch, s.nx, s.ny), (20.0, 2, 2));
+        assert_eq!(s.slot.opening, 6.2);
+        assert_eq!(outline(&s, true).len(), 4 + 8 * 10);
+        assert_eq!(bores(&s).len(), 4);
+        let slot = slot_points(&s.slot, s.pitch, true);
+        let floor = slot.iter().map(|q| q[1]).fold(0.0, f64::max);
+        assert!(s.pitch / 2.0 - floor - s.bore / 2.0 >= WEB - 1e-9);
     }
 
     #[test]
